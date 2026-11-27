@@ -1,5 +1,5 @@
 {
-  "app": { "name": "Fish Tank", "tank": "Juwel 240", "litres": 240, "mockupNote": "Mockup. Fish names and colours are my guesses from your photos. Tell me the real ones in chat." },
+  "app": { "name": "Fish Tank", "tank": "Juwel 240", "litres": 240, "mockupNote": "Fish names and colours are my guesses from your photos. Tell me the real ones in chat." },
 
   "water": {
     "lastChange": "2026-11-27T16:00:00+13:00",
@@ -17,16 +17,16 @@
   },
 
   "fish": [
-    { "id": "red1", "name": "Red 1", "kind": "discus", "look": "Solid red", "body": "#e8482a", "fin": "#c43a20", "line": "#ff8a5c", "pattern": "solid", "eye": "#b81c1c", "size": 1.05, "status": "ok", "note": "Bright colour, swimming well." },
-    { "id": "red2", "name": "Red 2", "kind": "discus", "look": "Solid red", "body": "#f05a2c", "fin": "#cc4424", "line": "#ff9a68", "pattern": "solid", "eye": "#b81c1c", "size": 0.92, "status": "ok", "note": "Bright colour, swimming well." },
-    { "id": "pigeon1", "name": "Pigeon 1", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#ffd6b4", "fin": "#ff9a52", "line": "#2a1c16", "pattern": "pepper", "eye": "#d0261e", "size": 1.0, "status": "ok", "note": "Pepper spots are normal for this colour." },
-    { "id": "pigeon2", "name": "Pigeon 2", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#ffcfa6", "fin": "#ff8f4a", "line": "#2a1c16", "pattern": "pepper", "eye": "#d0261e", "size": 0.88, "status": "ok", "note": "Pepper spots are normal for this colour." },
-    { "id": "golden", "name": "Golden", "kind": "discus", "look": "Yellow with fine red lines", "body": "#ffc45a", "fin": "#ff8a3d", "line": "#e0452c", "pattern": "stripes", "eye": "#d0261e", "size": 0.98, "status": "ok", "note": "Looking good." },
-    { "id": "bluelines", "name": "Blue lines", "kind": "discus", "look": "Tan with blue lines", "body": "#dcb48a", "fin": "#c48d60", "line": "#4f8fc9", "pattern": "stripes", "eye": "#c0281e", "size": 0.95, "status": "ok", "note": "Looking good." },
-    { "id": "tiger", "name": "Orange stripes", "kind": "discus", "look": "Orange with blue stripes", "body": "#f29455", "fin": "#e0753a", "line": "#5a9bd6", "pattern": "stripes", "eye": "#c0281e", "size": 0.9, "status": "ok", "note": "Looking good." },
-    { "id": "dark", "name": "Dark one", "kind": "discus", "look": "Dark purple-brown with blue lines on the face", "body": "#3a2736", "fin": "#2a1c28", "line": "#6b8fd8", "pattern": "face", "eye": "#8a1c1c", "size": 1.02, "status": "watch", "sign": "Went dark today", "note": "Likely stress. Check colour and eating at breakfast. Test water on Sun if no better." },
-    { "id": "brown", "name": "Brown", "kind": "discus", "look": "Brown", "body": "#6d4034", "fin": "#4e2d26", "line": "#2a1712", "pattern": "bars", "eye": "#9a2020", "size": 0.86, "status": "ok", "note": "Looking okay." },
-    { "id": "little", "name": "Little orange", "kind": "small", "look": "Small orange fish", "body": "#ff7a3a", "fin": "#ffb06a", "line": "#c44a1c", "pattern": "solid", "eye": "#1a0c08", "size": 1.0, "status": "watch", "sign": "Hanging head-down", "note": "Watch how it swims tomorrow. Note if it stops eating." }
+    { "id": "red1", "name": "Red 1", "kind": "discus", "look": "Solid red", "body": "#e2401f", "fin": "#f0692c", "line": "#ffc08a", "pattern": "solid", "eye": "#b3171a", "size": 1.06, "status": "ok", "note": "Bright colour, swimming well." },
+    { "id": "red2", "name": "Red 2", "kind": "discus", "look": "Solid red", "body": "#ea5226", "fin": "#f47a34", "line": "#ffc896", "pattern": "solid", "eye": "#b3171a", "size": 0.92, "status": "ok", "note": "Bright colour, swimming well." },
+    { "id": "pigeon1", "name": "Pigeon 1", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#f8d2ae", "fin": "#f28c3e", "line": "#2b1d17", "pattern": "pepper", "eye": "#cf241c", "size": 1.0, "status": "ok", "note": "Pepper spots are normal for this colour." },
+    { "id": "pigeon2", "name": "Pigeon 2", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#f6c69a", "fin": "#ee8236", "line": "#2b1d17", "pattern": "pepper", "eye": "#cf241c", "size": 0.88, "status": "ok", "note": "Pepper spots are normal for this colour." },
+    { "id": "golden", "name": "Golden", "kind": "discus", "look": "Yellow with fine red lines", "body": "#f7ba4c", "fin": "#f08e36", "line": "#d6402a", "pattern": "stripes", "eye": "#cf241c", "size": 0.98, "status": "ok", "note": "Looking good." },
+    { "id": "bluelines", "name": "Blue lines", "kind": "discus", "look": "Tan with blue lines", "body": "#cfa67c", "fin": "#b98658", "line": "#3fb2dc", "pattern": "stripes", "eye": "#c0281e", "size": 0.95, "status": "ok", "note": "Looking good." },
+    { "id": "tiger", "name": "Orange stripes", "kind": "discus", "look": "Orange with blue stripes", "body": "#ea8340", "fin": "#d96c2e", "line": "#4aaede", "pattern": "stripes", "eye": "#c0281e", "size": 0.9, "status": "ok", "note": "Looking good." },
+    { "id": "dark", "name": "Dark one", "kind": "discus", "look": "Dark purple-brown with blue lines on the face", "body": "#3b2836", "fin": "#4a3345", "line": "#6a96e6", "pattern": "face", "eye": "#8a1c1c", "size": 1.02, "status": "watch", "sign": "Went dark today", "note": "Likely stress. Check colour and eating at breakfast. Test water on Sun if no better." },
+    { "id": "brown", "name": "Brown", "kind": "discus", "look": "Brown", "body": "#7c4b38", "fin": "#93604a", "line": "#2a1712", "pattern": "bars", "eye": "#9a2020", "size": 0.86, "status": "ok", "note": "Looking okay." },
+    { "id": "little", "name": "Little orange", "kind": "small", "look": "Small orange fish", "body": "#ff8a3c", "fin": "#ffb872", "line": "#c44a1c", "pattern": "solid", "eye": "#1a0c08", "size": 1.0, "status": "watch", "sign": "Hanging head-down", "note": "Watch how it swims tomorrow. Note if it stops eating." }
   ],
 
   "plants": [
@@ -37,14 +37,16 @@
   ],
 
   "next": [
-    { "when": "Sat 28 Nov", "what": "Check the dark discus: colour and eating.", "color": "violet" },
-    { "when": "Sun 29 Nov", "what": "Still dark? Test ammonia, nitrite and temp.", "color": "coral" },
-    { "when": "This week", "what": "Buy 5 more JBL ProFlora root balls.", "color": "leaf" },
-    { "when": "Fri 4 Dec", "what": "Water change and 30 ml Leaf Zone.", "color": "teal" }
+    { "when": "Sat 28 Nov", "what": "Check the dark discus: colour and eating." },
+    { "when": "Sun 29 Nov", "what": "Still dark? Test ammonia, nitrite and temp." },
+    { "when": "This week", "what": "Buy 5 more JBL ProFlora root balls." },
+    { "when": "Fri 4 Dec", "what": "Water change and 30 ml Leaf Zone." }
   ],
 
   "log": [
     { "date": "Fri 27 Nov", "what": "One discus went dark. 60% water change with 5 ml Stress Coat and 2.5 ml Aqua Essential." },
     { "date": "Fri 27 Nov", "what": "3 JBL root balls by the Crypts. 30 ml Leaf Zone. Lights off. Holding off on Melafix and Wunder Tonic." }
-  ]
+  ],
+
+  "closing": "Calm water, *happy* fish."
 }
