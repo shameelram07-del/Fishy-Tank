@@ -1,0 +1,115 @@
+{
+  "app": {
+    "name": "Fish Tank",
+    "tank": "Juwel 240",
+    "litres": 240
+  },
+
+  "hero": {
+    "eyebrow": "Fish Tank · Juwel 240",
+    "lastWaterChange": "2026-11-27T16:00:00+13:00",
+    "waterChangeEveryDays": 7,
+    "label": "hours of fresh water",
+    "fromPin": "Last change",
+    "toPin": "Next change"
+  },
+
+  "today": {
+    "eyebrow": "Today · Thu 27 Nov",
+    "title": "A hard day, *handled*.",
+    "color": "rose",
+    "bubbles": [
+      { "from": "you", "text": "One discus went dark today." },
+      { "from": "you", "text": "Did a 60% water change. Stress Coat, Aqua Essential, three root balls and Leaf Zone." },
+      { "from": "you", "text": "Lights off. No Melafix unless they look sick." },
+      { "from": "tank", "typing": true, "text": "Fresh water and a dark room. We'll rest tonight. Check on us at breakfast." }
+    ]
+  },
+
+  "details": {
+    "eyebrow": "Right now",
+    "title": "The tank, in *six* numbers.",
+    "color": "teal",
+    "cards": [
+      { "label": "Water", "value": "240", "unit": "L", "note": "Juwel 240, sand bottom", "icon": "drop", "color": "teal" },
+      { "label": "Temperature", "value": "28–30", "unit": "°C", "note": "Discus range", "icon": "thermo", "color": "coral" },
+      { "label": "Changed today", "value": "60", "unit": "%", "note": "Big change, fish were stressed", "icon": "bubbles", "color": "amber" },
+      { "label": "Root balls", "value": "3", "unit": "of 8", "note": "JBL ProFlora. Buy 5 more", "icon": "strands", "color": "leaf" },
+      { "label": "Leaf Zone", "value": "30", "unit": "ml / wk", "note": "Next dose Thu 4 Dec", "icon": "bars", "color": "violet" },
+      { "label": "Lights", "value": "Off", "unit": "", "note": "Resting tonight", "icon": "moon", "color": "rose" }
+    ]
+  },
+
+  "watch": {
+    "eyebrow": "On watch",
+    "title": "Who needs an *eye* on them.",
+    "color": "amber",
+    "items": [
+      { "name": "Dark discus", "sign": "Went dark today", "todo": "Check colour and eating at breakfast.", "color": "violet" },
+      { "name": "Small orange fish", "sign": "Hanging head-down", "todo": "Watch how it swims tomorrow. Note if it stops eating.", "color": "amber" },
+      { "name": "Cryptocorynes", "sign": "Leaves melting after the big change", "todo": "Leave the roots in. Cut off only mushy leaves.", "color": "leaf" }
+    ]
+  },
+
+  "scene": {
+    "eyebrow": "Tomorrow",
+    "title": "Then the *lights* come back on.",
+    "caption": "Dark tonight so everyone can settle. Lights back on in the morning.",
+    "color": "amber"
+  },
+
+  "plants": {
+    "eyebrow": "Plant diary",
+    "title": "Watching the Crypts *come back*.",
+    "color": "leaf",
+    "photos": [
+      { "src": "photos/2026-11-27-crypts.jpg", "date": "27 Nov 2026", "note": "Melted after the 60% change. Roots stay in the sand. New leaves usually show in 3–6 weeks.", "alt": "Tank during refill: melted brown Crypts on sand, one very dark discus and two orange discus" }
+    ]
+  },
+
+  "next": {
+    "eyebrow": "Next up",
+    "title": "What *tomorrow* looks like.",
+    "color": "coral",
+    "ring": { "label": "Root balls in the sand", "value": 3, "max": 8 },
+    "items": [
+      { "when": "Fri 28 Nov", "what": "Check the dark discus: colour and eating.", "color": "violet" },
+      { "when": "Sat 29 Nov", "what": "Still dark? Test ammonia, nitrite and temp.", "color": "coral" },
+      { "when": "This week", "what": "Buy 5 more JBL ProFlora root balls.", "color": "leaf" }
+    ]
+  },
+
+  "timeline": {
+    "eyebrow": "Tank log",
+    "title": "The *story* so far.",
+    "color": "violet",
+    "items": [
+      { "date": "Thu 27 Nov", "title": "One discus went dark", "note": "Likely stress.", "status": "done", "color": "violet" },
+      { "date": "Thu 27 Nov", "title": "60% water change", "note": "5 ml Stress Coat, 2.5 ml Aqua Essential.", "status": "done", "color": "teal" },
+      { "date": "Thu 27 Nov", "title": "Plant food", "note": "3 JBL root balls by the Crypts. 30 ml Leaf Zone.", "status": "done", "color": "leaf" },
+      { "date": "Thu 27 Nov", "title": "Lights off", "note": "Holding off on Melafix and Wunder Tonic.", "status": "done", "color": "rose" },
+      { "date": "Fri 28 Nov", "title": "Check colour and eating", "note": "Tell me how the dark discus looks.", "status": "next", "color": "amber" },
+      { "date": "Sat 29 Nov", "title": "Water tests if no better", "note": "Ammonia, nitrite, temp (28–30°C).", "status": "locked", "color": "coral", "lockLine": "Only if the discus is still dark. Fingers crossed we skip this one." },
+      { "date": "Thu 4 Dec", "title": "Water change and Leaf Zone", "note": "Weekly routine.", "status": "locked", "color": "teal", "lockLine": "A week away. The fish are enjoying today's water." },
+      { "date": "Date to set", "title": "Filter rinse", "note": "Tell me when you last cleaned it.", "status": "locked", "color": "amber", "lockLine": "I don't know when you last cleaned it yet. Tell me in chat." },
+      { "date": "Late Dec", "title": "New Crypt leaves", "note": "Roots are feeding on the root balls.", "status": "locked", "color": "leaf", "lockLine": "Crypts grow on their own clock. Patience." }
+    ]
+  },
+
+  "fish": {
+    "eyebrow": "Maybe one day",
+    "title": "Friends that *suit* discus.",
+    "color": "teal",
+    "note": "The tank is busy with discus. Wait until everyone has eaten well for two weeks, then add one small group.",
+    "items": [
+      { "name": "Sterbai corydoras", "temp": "24–30 °C", "size": "6 cm", "why": "Handles discus heat and sifts the sand. Keep 6 or more.", "color": "amber" },
+      { "name": "Cardinal tetra", "temp": "24–29 °C", "size": "4 cm", "why": "Classic discus partner. Keep 15 or more.", "color": "coral" },
+      { "name": "Rummy-nose tetra", "temp": "24–31 °C", "size": "5 cm", "why": "Red noses fade when the water is off, so they act as a warning light.", "color": "rose" }
+    ]
+  },
+
+  "closing": {
+    "line": "Calm water, *happy* fish.",
+    "sub": "Tell me what happens next"
+  }
+}
