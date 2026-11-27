@@ -1,52 +1,263 @@
 {
-  "app": { "name": "Fish Tank", "tank": "Juwel 240", "litres": 240, "mockupNote": "Fish names and colours are my guesses from your photos. Tell me the real ones in chat." },
-
+  "app": {
+    "name": "Fish Tank",
+    "tank": "Juwel 240",
+    "litres": 240,
+    "mockupNote": "Fish names and colours are my guesses from your photos. Tell me the real ones in chat."
+  },
   "water": {
     "lastChange": "2026-11-27T16:00:00+13:00",
     "lastChangePercent": 60,
     "everyDays": 7,
     "tempTarget": "28–30 °C"
   },
-
   "filter": {
-    "name": "Juwel Bioflow filter",
+    "name": "Aqua One Aquis 1200 ×2",
+    "count": 2,
+    "setup": "Two canister filters under the tank",
     "lastCleaned": null,
     "everyWeeks": 5,
-    "how": "Rinse the sponges in old tank water, never tap water. Don't clean it on the same day as a big water change.",
-    "note": "I don't know when it was last cleaned. Tell me in chat."
+    "how": "Clean one canister at a time, a couple of weeks apart, so one always keeps its good bacteria. Rinse the sponges and media in old tank water, never tap water. Don't clean a filter on the same day as a big water change.",
+    "note": "I don't know when each one was last cleaned. Tell me in chat."
   },
-
   "fish": [
-    { "id": "red1", "name": "Red 1", "kind": "discus", "look": "Solid red", "body": "#e2401f", "fin": "#f0692c", "line": "#ffc08a", "pattern": "solid", "eye": "#b3171a", "size": 1.06, "status": "ok", "note": "Bright colour, swimming well." },
-    { "id": "red2", "name": "Red 2", "kind": "discus", "look": "Solid red", "body": "#ea5226", "fin": "#f47a34", "line": "#ffc896", "pattern": "solid", "eye": "#b3171a", "size": 0.92, "status": "ok", "note": "Bright colour, swimming well." },
-    { "id": "pigeon1", "name": "Pigeon 1", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#f8d2ae", "fin": "#f28c3e", "line": "#2b1d17", "pattern": "pepper", "eye": "#cf241c", "size": 1.0, "status": "ok", "note": "Pepper spots are normal for this colour." },
-    { "id": "pigeon2", "name": "Pigeon 2", "kind": "discus", "look": "Orange and white with black pepper spots", "body": "#f6c69a", "fin": "#ee8236", "line": "#2b1d17", "pattern": "pepper", "eye": "#cf241c", "size": 0.88, "status": "ok", "note": "Pepper spots are normal for this colour." },
-    { "id": "golden", "name": "Golden", "kind": "discus", "look": "Yellow with fine red lines", "body": "#f7ba4c", "fin": "#f08e36", "line": "#d6402a", "pattern": "stripes", "eye": "#cf241c", "size": 0.98, "status": "ok", "note": "Looking good." },
-    { "id": "bluelines", "name": "Blue lines", "kind": "discus", "look": "Tan with blue lines", "body": "#cfa67c", "fin": "#b98658", "line": "#3fb2dc", "pattern": "stripes", "eye": "#c0281e", "size": 0.95, "status": "ok", "note": "Looking good." },
-    { "id": "tiger", "name": "Orange stripes", "kind": "discus", "look": "Orange with blue stripes", "body": "#ea8340", "fin": "#d96c2e", "line": "#4aaede", "pattern": "stripes", "eye": "#c0281e", "size": 0.9, "status": "ok", "note": "Looking good." },
-    { "id": "dark", "name": "Dark one", "kind": "discus", "look": "Dark purple-brown with blue lines on the face", "body": "#3b2836", "fin": "#4a3345", "line": "#6a96e6", "pattern": "face", "eye": "#8a1c1c", "size": 1.02, "status": "watch", "sign": "Went dark today", "note": "Likely stress. Check colour and eating at breakfast. Test water on Sun if no better." },
-    { "id": "brown", "name": "Brown", "kind": "discus", "look": "Brown", "body": "#7c4b38", "fin": "#93604a", "line": "#2a1712", "pattern": "bars", "eye": "#9a2020", "size": 0.86, "status": "ok", "note": "Looking okay." },
-    { "id": "little", "name": "Little orange", "kind": "small", "look": "Small orange fish", "body": "#ff8a3c", "fin": "#ffb872", "line": "#c44a1c", "pattern": "solid", "eye": "#1a0c08", "size": 1.0, "status": "watch", "sign": "Hanging head-down", "note": "Watch how it swims tomorrow. Note if it stops eating." }
+    {
+      "id": "red1",
+      "name": "Red 1",
+      "kind": "discus",
+      "look": "Solid red",
+      "body": "#e2401f",
+      "fin": "#f0692c",
+      "line": "#ffc08a",
+      "pattern": "solid",
+      "eye": "#b3171a",
+      "size": 1.06,
+      "status": "ok",
+      "note": "Bright colour, swimming well."
+    },
+    {
+      "id": "red2",
+      "name": "Red 2",
+      "kind": "discus",
+      "look": "Solid red",
+      "body": "#ea5226",
+      "fin": "#f47a34",
+      "line": "#ffc896",
+      "pattern": "solid",
+      "eye": "#b3171a",
+      "size": 0.92,
+      "status": "ok",
+      "note": "Bright colour, swimming well."
+    },
+    {
+      "id": "pigeon1",
+      "name": "Pigeon 1",
+      "kind": "discus",
+      "look": "Orange and white with black pepper spots",
+      "body": "#f8d2ae",
+      "fin": "#f28c3e",
+      "line": "#2b1d17",
+      "pattern": "pepper",
+      "eye": "#cf241c",
+      "size": 1.0,
+      "status": "ok",
+      "note": "Pepper spots are normal for this colour."
+    },
+    {
+      "id": "pigeon2",
+      "name": "Pigeon 2",
+      "kind": "discus",
+      "look": "Orange and white with black pepper spots",
+      "body": "#f6c69a",
+      "fin": "#ee8236",
+      "line": "#2b1d17",
+      "pattern": "pepper",
+      "eye": "#cf241c",
+      "size": 0.88,
+      "status": "ok",
+      "note": "Pepper spots are normal for this colour."
+    },
+    {
+      "id": "golden",
+      "name": "Golden",
+      "kind": "discus",
+      "look": "Yellow with fine red lines",
+      "body": "#f7ba4c",
+      "fin": "#f08e36",
+      "line": "#d6402a",
+      "pattern": "stripes",
+      "eye": "#cf241c",
+      "size": 0.98,
+      "status": "ok",
+      "note": "Looking good."
+    },
+    {
+      "id": "bluelines",
+      "name": "Blue lines",
+      "kind": "discus",
+      "look": "Tan with blue lines",
+      "body": "#cfa67c",
+      "fin": "#b98658",
+      "line": "#3fb2dc",
+      "pattern": "stripes",
+      "eye": "#c0281e",
+      "size": 0.95,
+      "status": "ok",
+      "note": "Looking good."
+    },
+    {
+      "id": "tiger",
+      "name": "Orange stripes",
+      "kind": "discus",
+      "look": "Orange with blue stripes",
+      "body": "#ea8340",
+      "fin": "#d96c2e",
+      "line": "#4aaede",
+      "pattern": "stripes",
+      "eye": "#c0281e",
+      "size": 0.9,
+      "status": "ok",
+      "note": "Looking good."
+    },
+    {
+      "id": "dark",
+      "name": "Dark one",
+      "kind": "discus",
+      "look": "Dark purple-brown with blue lines on the face",
+      "body": "#3b2836",
+      "fin": "#4a3345",
+      "line": "#6a96e6",
+      "pattern": "face",
+      "eye": "#8a1c1c",
+      "size": 1.02,
+      "status": "watch",
+      "sign": "Went dark today",
+      "note": "Likely stress. Check colour and eating at breakfast. Test water on Sun if no better."
+    },
+    {
+      "id": "brown",
+      "name": "Brown",
+      "kind": "discus",
+      "look": "Brown",
+      "body": "#7c4b38",
+      "fin": "#93604a",
+      "line": "#2a1712",
+      "pattern": "bars",
+      "eye": "#9a2020",
+      "size": 0.86,
+      "status": "ok",
+      "note": "Looking okay."
+    },
+    {
+      "id": "little",
+      "name": "Little orange",
+      "kind": "small",
+      "look": "Small orange fish",
+      "body": "#ff8a3c",
+      "fin": "#ffb872",
+      "line": "#c44a1c",
+      "pattern": "solid",
+      "eye": "#1a0c08",
+      "size": 1.0,
+      "status": "watch",
+      "sign": "Hanging head-down",
+      "note": "Watch how it swims tomorrow. Note if it stops eating."
+    }
   ],
-
   "plants": [
-    { "id": "crypt-left", "name": "Crypts, left", "status": "melting", "note": "Leaves melting after the 60% change. Roots stay in. Root ball placed nearby.", "photo": "photos/2026-11-27-crypts.jpg", "photoDate": "27 Nov 2026" },
-    { "id": "crypt-mid", "name": "Crypts, middle", "status": "ok", "note": "Holding on. Root ball placed nearby.", "photo": "photos/2026-11-27-crypts.jpg", "photoDate": "27 Nov 2026" },
-    { "id": "crypt-rock", "name": "Crypts by the rock", "status": "melting", "note": "A few brown leaves. Cut off only mushy ones.", "photo": "photos/2026-11-27-crypts.jpg", "photoDate": "27 Nov 2026" },
-    { "id": "crypt-right", "name": "Crypts, right", "status": "ok", "note": "Holding on. Needs a root ball (5 more to buy).", "photo": "photos/2026-11-27-crypts.jpg", "photoDate": "27 Nov 2026" }
+    {
+      "id": "crypt-left",
+      "name": "Crypts, left",
+      "status": "melting",
+      "note": "Leaves melting after the 60% change. Roots stay in. Root ball placed nearby.",
+      "photo": "photos/2026-11-27-crypts.jpg",
+      "photoDate": "27 Nov 2026"
+    },
+    {
+      "id": "crypt-mid",
+      "name": "Crypts, middle",
+      "status": "ok",
+      "note": "Holding on. Root ball placed nearby.",
+      "photo": "photos/2026-11-27-crypts.jpg",
+      "photoDate": "27 Nov 2026"
+    },
+    {
+      "id": "crypt-rock",
+      "name": "Crypts by the rock",
+      "status": "melting",
+      "note": "A few brown leaves. Cut off only mushy ones.",
+      "photo": "photos/2026-11-27-crypts.jpg",
+      "photoDate": "27 Nov 2026"
+    },
+    {
+      "id": "crypt-right",
+      "name": "Crypts, right",
+      "status": "ok",
+      "note": "Holding on. Needs a root ball (5 more to buy).",
+      "photo": "photos/2026-11-27-crypts.jpg",
+      "photoDate": "27 Nov 2026"
+    }
   ],
-
   "next": [
-    { "when": "Sat 28 Nov", "what": "Check the dark discus: colour and eating." },
-    { "when": "Sun 29 Nov", "what": "Still dark? Test ammonia, nitrite and temp." },
-    { "when": "This week", "what": "Buy 5 more JBL ProFlora root balls." },
-    { "when": "Fri 4 Dec", "what": "Water change and 30 ml Leaf Zone." }
+    {
+      "when": "Sat 28 Nov",
+      "what": "Check the dark discus: colour and eating."
+    },
+    {
+      "when": "Sun 29 Nov",
+      "what": "Still dark? Test ammonia, nitrite and temp."
+    },
+    {
+      "when": "This week",
+      "what": "Buy 5 more JBL ProFlora root balls."
+    },
+    {
+      "when": "Fri 4 Dec",
+      "what": "Water change and 30 ml Leaf Zone."
+    }
   ],
-
   "log": [
-    { "date": "Fri 27 Nov", "what": "One discus went dark. 60% water change with 5 ml Stress Coat and 2.5 ml Aqua Essential." },
-    { "date": "Fri 27 Nov", "what": "3 JBL root balls by the Crypts. 30 ml Leaf Zone. Lights off. Holding off on Melafix and Wunder Tonic." }
+    {
+      "date": "Fri 27 Nov",
+      "what": "One discus went dark. 60% water change with 5 ml Stress Coat and 2.5 ml Aqua Essential."
+    },
+    {
+      "date": "Fri 27 Nov",
+      "what": "3 JBL root balls by the Crypts. 30 ml Leaf Zone. Lights off. Holding off on Melafix and Wunder Tonic."
+    }
   ],
-
-  "closing": "Calm water, *happy* fish."
+  "closing": "Calm water, *happy* fish.",
+  "plantCare": {
+    "types": [
+      {
+        "name": "Cryptocoryne",
+        "status": "melting",
+        "statusText": "Melting, roots alive",
+        "where": "Four groups along the front, in plain sand.",
+        "care": [
+          {
+            "k": "Feeding",
+            "v": "Feeds through its roots. JBL ProFlora root balls pushed into the sand beside each group. 3 of 8 are in."
+          },
+          {
+            "k": "Water food",
+            "v": "30 ml API Leaf Zone once a week."
+          },
+          {
+            "k": "Light",
+            "v": "Low to medium is enough. It's a slow grower."
+          },
+          {
+            "k": "Melting",
+            "v": "Drops leaves after a big, sudden water change. Leave the roots in and cut off only mushy leaves. New leaves usually show in 3–6 weeks."
+          },
+          {
+            "k": "Don't",
+            "v": "Don't pull it up or move it. Crypts sulk every time their roots are disturbed."
+          }
+        ]
+      }
+    ],
+    "note": "More plants to come. Send me the photos and I'll add each one with its care."
+  }
 }

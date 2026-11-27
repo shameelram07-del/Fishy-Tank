@@ -137,6 +137,11 @@ main{max-width:620px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr
 .chev{width:14px;height:14px;color:var(--faint);transition:transform .3s var(--ease)}
 .wrow:hover .chev{transform:translateX(3px);color:var(--gold)}
 
+.plant .ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.plant h3{font:400 1.7rem/1.1 var(--f-display);margin:0}
+.plant .pl-sub{margin:6px 0 4px;font-size:13.5px;color:var(--muted)}
+.plant .facts{border-bottom:1px solid var(--line)}
+
 /* fish reel */
 .reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
   margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding:4px var(--gr) 8px var(--gl)}
@@ -325,12 +330,15 @@ function tankSVG() {
       <g id="fishes"></g>
       <g id="ripples" pointer-events="none"></g>
 
-      <!-- filter (right rear corner) -->
-      <g class="hit" data-kind="filter" data-id="filter" role="button" tabindex="0" aria-label="Filter">
-        <rect x="366" y="${TOP - 8}" width="34" height="${SAND - TOP + 12}" fill="#0c1417"/>
-        <rect x="366" y="${TOP - 8}" width="2" height="${SAND - TOP + 12}" fill="#fff" opacity=".06"/>
-        ${Array.from({ length: 15 }, (_, i) => `<rect x="374" y="${44 + i * 15}" width="18" height="3.4" rx="1.7" fill="#020506"/>`).join('')}
-        <rect class="halo" x="368" y="${TOP - 4}" width="30" height="${SAND - TOP + 4}" rx="6"/>
+      <!-- two canister filter intakes (right side) -->
+      <g class="hit" data-kind="filter" data-id="filter" role="button" tabindex="0" aria-label="Filters">
+        <rect x="360" y="${TOP - 4}" width="40" height="190" fill="transparent"/>
+        ${[[372, 196], [388, 160]].map(([x, y]) => `
+          <rect x="${x - 2.500}" y="${TOP - 8}" width="5" height="${y - TOP - 14}" rx="2.500" fill="#0c1a20" opacity=".9"/>
+          <rect x="${x - 2.500}" y="${TOP - 8}" width="1.200" height="${y - TOP - 14}" fill="#fff" opacity=".12"/>
+          <rect x="${x - 4.500}" y="${y - 24}" width="9" height="26" rx="3.500" fill="#0a1418"/>
+          ${[0, 1, 2, 3, 4].map(i => `<rect x="${x - 3}" y="${y - 21 + i * 4.500}" width="6" height="1.600" rx=".8" fill="#2c4650"/>`).join('')}`).join('')}
+        <rect class="halo" x="362" y="${TOP - 2}" width="36" height="186" rx="8"/>
         <g id="filterBadge"></g>
       </g>
 
@@ -480,6 +488,13 @@ function render() {
         <span class="pic">${portrait(f, 'r' + i)}</span><span class="n">${esc(f.name)}</span>
         <span class="t"><i class="dot ${f.status === 'watch' ? 'watch' : ''}"></i>${f.status === 'watch' ? 'On watch' : 'Doing fine'}</span></button>`).join('')}</div></section>
 
+    ${D.plantCare ? `<section class="sec"><p class="eyebrow rv">Plants</p><h2 class="rv">The <em>garden</em></h2>
+      ${D.plantCare.types.map((p, i) => `<article class="plant rv" style="--d:${i}">
+        <div class="ph"><h3>${esc(p.name)}</h3><span class="pill ${p.status === 'melting' ? 'melting' : 'ok'}">${esc(p.statusText)}</span></div>
+        <p class="pl-sub">${esc(p.where)}</p>
+        <dl class="facts">${p.care.map(c => fact(c.k, c.v)).join('')}</dl></article>`).join('')}
+      <p class="ask rv">${esc(D.plantCare.note)}</p></section>` : ''}
+
     <section class="sec"><p class="eyebrow rv">Next up</p><h2 class="rv">What's <em>next</em></h2>
       <ul class="rows">${D.next.map((n, i) => `<li class="entry rv" style="--d:${i}"><span class="when">${esc(n.when)}</span><span class="what">${esc(n.what)}</span></li>`).join('')}</ul></section>
 
@@ -501,7 +516,7 @@ function render() {
   bubbles();
   FISH = makeFish();
   swim();
-  if (!fl.lastCleaned) $('#filterBadge').innerHTML = `<g transform="translate(383 ${TOP + 6})"><circle class="ping" r="4" fill="none" stroke="#f2a654" stroke-width="1.2"/><circle r="3" fill="#f2a654"/></g>`;
+  if (!fl.lastCleaned) $('#filterBadge').innerHTML = `<g transform="translate(380 ${TOP + 12})"><circle class="ping" r="4" fill="none" stroke="#f2a654" stroke-width="1.2"/><circle r="3" fill="#f2a654"/></g>`;
 
   const tank = $('#tank'), lamp = $('#lamp');
   lamp.addEventListener('click', e => { e.stopPropagation();
@@ -538,7 +553,7 @@ function open(kind, id, x, y) {
     const fl = D.filter;
     aura = '#2f8ea8'; eyebrow = 'Filter'; title = fl.name;
     body = `<span class="pill ${fl.lastCleaned ? 'ok' : 'watch'}">${fl.lastCleaned ? 'On schedule' : 'Date not set'}</span>
-      <dl class="facts">${fact('Last clean', fl.lastCleaned ? new Date(fl.lastCleaned).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not known yet')}${fact('How often', `Every ${fl.everyWeeks} weeks`)}${fact('How', fl.how)}</dl>
+      <dl class="facts">${fl.count ? fact('Setup', fl.setup || `${fl.count} filters`) : ''}${fact('Last clean', fl.lastCleaned ? new Date(fl.lastCleaned).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not known yet')}${fact('How often', `Every ${fl.everyWeeks} weeks`)}${fact('How', fl.how)}</dl>
       ${fl.lastCleaned ? '' : `<p class="ask">${esc(fl.note)}</p>`}`;
   } else return;
   sh.innerHTML = `<div class="grab"></div>
