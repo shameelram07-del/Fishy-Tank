@@ -185,10 +185,9 @@
       "pattern": "stripes",
       "eye": "#cf241c",
       "size": 0.66,
-      "status": "watch",
-      "note": "Watch how it swims. Note if it stops eating.",
+      "status": "ok",
+      "note": "Was picking at the sand for food, not sick. Head-down while feeding is normal for discus.",
       "since": "About 1–2 years",
-      "sign": "Hanging head-down",
       "sizeNote": "Smaller than the others for its age, probably stunted. Make sure it gets food at feeding time."
     },
     {
@@ -288,7 +287,7 @@
   "log": [
     {
       "date": "Sun 29 Nov",
-      "what": "Mocha and Zazu no longer dark. Colour back to normal, no water test needed."
+      "what": "Mocha and Zazu no longer dark. Colour back to normal, no water test needed. Honey was only picking at the sand, not sick."
     },
     {
       "date": "Fri 27 Nov",
