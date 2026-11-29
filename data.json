@@ -23,7 +23,7 @@
   "fish": [
     {
       "id": "bigred",
-      "name": "Big red",
+      "name": "Fatima",
       "kind": "discus",
       "look": "Red with black pepper on the face",
       "body": "#e4461f",
@@ -99,7 +99,7 @@
     },
     {
       "id": "pigeon1",
-      "name": "Pigeon 1",
+      "name": "Molly",
       "kind": "discus",
       "look": "Orange and white with black pepper spots",
       "body": "#f8d2ae",
@@ -109,12 +109,12 @@
       "eye": "#cf241c",
       "size": 1.0,
       "status": "ok",
-      "note": "Looking good.",
+      "note": "Pepper spots are normal for this colour. Molly or Marcello: which is which to confirm.",
       "since": "About 1–2 years"
     },
     {
       "id": "pigeon2",
-      "name": "Pigeon 2",
+      "name": "Marcello",
       "kind": "discus",
       "look": "Orange and white with black pepper spots",
       "body": "#f6c69a",
@@ -124,7 +124,7 @@
       "eye": "#cf241c",
       "size": 0.95,
       "status": "ok",
-      "note": "Looking good.",
+      "note": "Pepper spots are normal for this colour. Molly or Marcello: which is which to confirm.",
       "since": "About 1–2 years"
     },
     {
@@ -145,7 +145,7 @@
     },
     {
       "id": "pale",
-      "name": "Pale one",
+      "name": "Snowflake",
       "kind": "discus",
       "look": "Pale pink and white",
       "body": "#f6dccd",
