@@ -261,6 +261,7 @@ function smallSVG(f, uid) {
     <path class="tail" d="M-7 0 L-13.5 -5.5 Q-11.5 0 -13.5 5.5 Z" fill="${fin}" opacity=".9"/>
     <path d="M-3 -4 L1 -8.5 L4.5 -4Z" fill="${fin}" opacity=".9"/>
     <path d="M-8 0 C -6 -5.2 4 -6 9 -1 C 10 0 10 1 9 1.6 C 4 6 -6 5.2 -8 0Z" fill="url(#b${uid})"/>
+    ${f.pattern === 'neon' ? `<path d="M-7 1 C -4 3.6 2 3.6 5 1.6 L5 3.2 C 1 5 -4 4.6 -7 1Z" fill="#e8323c"/><path d="M-6.5 -.6 C -2 -2.4 3 -2.6 7.6 -1.2" stroke="#36c6ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>` : ''}
     <circle cx="5.6" cy="-1" r="1.3" fill="${hexOk(f.eye)}"/><circle cx="6" cy="-1.4" r=".35" fill="#fff" opacity=".8"/>`;
 }
 const fishSVG = (f, uid) => f.kind === 'small' ? smallSVG(f, uid) : discusSVG(f, uid);
@@ -538,10 +539,10 @@ function open(kind, id, x, y) {
   const sh = $('#sheet'); let eyebrow = '', title = '', body = '', aura = '';
   if (kind === 'fish') {
     const f = D.fish.find(f => f.id === id); if (!f) return;
-    aura = hexOk(f.body); eyebrow = f.kind === 'small' ? 'Small fish' : 'Discus'; title = f.name;
+    aura = hexOk(f.body); eyebrow = f.kind === 'small' ? (f.species || 'Small fish') : 'Discus'; title = f.name;
     body = `<span class="pill ${f.status === 'watch' ? 'watch' : 'ok'}">${f.status === 'watch' ? 'On watch' : 'Doing fine'}</span>
       ${portrait(f, 's', 'portrait')}
-      <dl class="facts">${f.sign ? fact('Sign', f.sign) : ''}${fact('Colour', f.look)}${fact('Notes', f.note)}</dl>
+      <dl class="facts">${f.sign ? fact('Sign', f.sign) : ''}${fact('Colour', f.look)}${f.since ? fact('With us', f.since) : ''}${f.sizeNote ? fact('Size', f.sizeNote) : ''}${fact('Notes', f.note)}</dl>
       <p class="ask">Wrong name or colour? Tell me in chat and I'll fix this fish.</p>`;
   } else if (kind === 'plant') {
     const p = D.plants.find(p => p.id === id); if (!p) return;

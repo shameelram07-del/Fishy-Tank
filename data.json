@@ -3,7 +3,7 @@
     "name": "Fish Tank",
     "tank": "Juwel 240",
     "litres": 240,
-    "mockupNote": "Fish names and colours are my guesses from your photos. Tell me the real ones in chat."
+    "mockupNote": "Fish names are placeholders. Tell me real names any time and I'll update them."
   },
   "water": {
     "lastChange": "2026-11-27T16:00:00+13:00",
@@ -22,18 +22,19 @@
   },
   "fish": [
     {
-      "id": "red1",
-      "name": "Red 1",
+      "id": "bigred",
+      "name": "Big red",
       "kind": "discus",
-      "look": "Solid red",
-      "body": "#e2401f",
-      "fin": "#f0692c",
-      "line": "#ffc08a",
-      "pattern": "solid",
-      "eye": "#b3171a",
-      "size": 1.06,
+      "look": "Red with black pepper on the face",
+      "body": "#e4461f",
+      "fin": "#c9361a",
+      "line": "#2a1712",
+      "pattern": "pepper",
+      "eye": "#c21d1d",
+      "size": 1.1,
       "status": "ok",
-      "note": "Bright colour, swimming well."
+      "note": "Looking good.",
+      "since": "About 1–2 years"
     },
     {
       "id": "red2",
@@ -45,9 +46,56 @@
       "line": "#ffc896",
       "pattern": "solid",
       "eye": "#b3171a",
-      "size": 0.92,
+      "size": 1.0,
       "status": "ok",
-      "note": "Bright colour, swimming well."
+      "note": "Looking good.",
+      "since": "About 1–2 years"
+    },
+    {
+      "id": "red3",
+      "name": "Red 3",
+      "kind": "discus",
+      "look": "Red-orange",
+      "body": "#f2662c",
+      "fin": "#f58a3e",
+      "line": "#ffd0a0",
+      "pattern": "solid",
+      "eye": "#b3171a",
+      "size": 0.95,
+      "status": "ok",
+      "note": "Looking good.",
+      "since": "About 1–2 years"
+    },
+    {
+      "id": "turq",
+      "name": "Turquoise",
+      "kind": "discus",
+      "look": "Blue-turquoise with orange-red maze lines",
+      "body": "#7fb8c4",
+      "fin": "#c47048",
+      "line": "#c4532a",
+      "pattern": "stripes",
+      "eye": "#8a1c1c",
+      "size": 1.02,
+      "status": "ok",
+      "note": "Showed dark vertical bars on 29 Nov. Can mean mild stress. Keep an eye on it.",
+      "since": "About 1–2 years"
+    },
+    {
+      "id": "dark",
+      "name": "Dark one",
+      "kind": "discus",
+      "look": "Dark red-brown",
+      "body": "#5a2a24",
+      "fin": "#7a3226",
+      "line": "#2a1210",
+      "pattern": "bars",
+      "eye": "#c0281e",
+      "size": 1.02,
+      "status": "watch",
+      "note": "Likely stress. Check colour and eating. Test ammonia, nitrite and temp if no better.",
+      "since": "About 1–2 years",
+      "sign": "Went dark on 27 Nov"
     },
     {
       "id": "pigeon1",
@@ -61,7 +109,8 @@
       "eye": "#cf241c",
       "size": 1.0,
       "status": "ok",
-      "note": "Pepper spots are normal for this colour."
+      "note": "Looking good.",
+      "since": "About 1–2 years"
     },
     {
       "id": "pigeon2",
@@ -73,117 +122,142 @@
       "line": "#2b1d17",
       "pattern": "pepper",
       "eye": "#cf241c",
-      "size": 0.88,
-      "status": "ok",
-      "note": "Pepper spots are normal for this colour."
-    },
-    {
-      "id": "golden",
-      "name": "Golden",
-      "kind": "discus",
-      "look": "Yellow with fine red lines",
-      "body": "#f7ba4c",
-      "fin": "#f08e36",
-      "line": "#d6402a",
-      "pattern": "stripes",
-      "eye": "#cf241c",
-      "size": 0.98,
-      "status": "ok",
-      "note": "Looking good."
-    },
-    {
-      "id": "bluelines",
-      "name": "Blue lines",
-      "kind": "discus",
-      "look": "Tan with blue lines",
-      "body": "#cfa67c",
-      "fin": "#b98658",
-      "line": "#3fb2dc",
-      "pattern": "stripes",
-      "eye": "#c0281e",
       "size": 0.95,
       "status": "ok",
-      "note": "Looking good."
+      "note": "Looking good.",
+      "since": "About 1–2 years"
     },
     {
-      "id": "tiger",
+      "id": "orange",
       "name": "Orange stripes",
       "kind": "discus",
-      "look": "Orange with blue stripes",
-      "body": "#ea8340",
-      "fin": "#d96c2e",
-      "line": "#4aaede",
+      "look": "Orange with faint red stripes",
+      "body": "#f0843e",
+      "fin": "#e8622e",
+      "line": "#d0402a",
       "pattern": "stripes",
-      "eye": "#c0281e",
-      "size": 0.9,
-      "status": "ok",
-      "note": "Looking good."
-    },
-    {
-      "id": "dark",
-      "name": "Dark one",
-      "kind": "discus",
-      "look": "Dark purple-brown with blue lines on the face",
-      "body": "#3b2836",
-      "fin": "#4a3345",
-      "line": "#6a96e6",
-      "pattern": "face",
-      "eye": "#8a1c1c",
-      "size": 1.02,
-      "status": "watch",
-      "sign": "Went dark today",
-      "note": "Likely stress. Check colour and eating at breakfast. Test water on Sun if no better."
-    },
-    {
-      "id": "brown",
-      "name": "Brown",
-      "kind": "discus",
-      "look": "Brown",
-      "body": "#7c4b38",
-      "fin": "#93604a",
-      "line": "#2a1712",
-      "pattern": "bars",
-      "eye": "#9a2020",
+      "eye": "#1a0c08",
       "size": 0.86,
       "status": "ok",
-      "note": "Looking okay."
+      "note": "Looking good.",
+      "since": "About 1–2 years",
+      "sizeNote": "A bit smaller than the big ones."
+    },
+    {
+      "id": "pale",
+      "name": "Pale one",
+      "kind": "discus",
+      "look": "Pale pink and white",
+      "body": "#f6dccd",
+      "fin": "#f2b8a6",
+      "line": "#e88a7c",
+      "pattern": "stripes",
+      "eye": "#cf241c",
+      "size": 0.74,
+      "status": "ok",
+      "note": "Looking good.",
+      "since": "About 1–2 years",
+      "sizeNote": "Smaller than the others for its age, probably stunted. Make sure it gets food at feeding time."
+    },
+    {
+      "id": "pinky",
+      "name": "Little red",
+      "kind": "discus",
+      "look": "Pink-red",
+      "body": "#e86a52",
+      "fin": "#d84a3a",
+      "line": "#ffb0a0",
+      "pattern": "solid",
+      "eye": "#1a0c08",
+      "size": 0.7,
+      "status": "ok",
+      "note": "Looking good.",
+      "since": "About 1–2 years",
+      "sizeNote": "Smaller than the others for its age, probably stunted. Make sure it gets food at feeding time."
     },
     {
       "id": "little",
-      "name": "Little orange",
-      "kind": "small",
-      "look": "Small orange fish",
-      "body": "#ff8a3c",
-      "fin": "#ffb872",
-      "line": "#c44a1c",
-      "pattern": "solid",
-      "eye": "#1a0c08",
-      "size": 1.0,
+      "name": "Little golden",
+      "kind": "discus",
+      "look": "Golden with red stripes",
+      "body": "#f6c06a",
+      "fin": "#f0a050",
+      "line": "#d6482a",
+      "pattern": "stripes",
+      "eye": "#cf241c",
+      "size": 0.66,
       "status": "watch",
+      "note": "Watch how it swims. Note if it stops eating.",
+      "since": "About 1–2 years",
       "sign": "Hanging head-down",
-      "note": "Watch how it swims tomorrow. Note if it stops eating."
+      "sizeNote": "Smaller than the others for its age, probably stunted. Make sure it gets food at feeding time."
+    },
+    {
+      "id": "neon1",
+      "name": "Neon 1",
+      "kind": "small",
+      "species": "Tetra",
+      "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
+      "body": "#c8d4d8",
+      "fin": "#dfe7ea",
+      "line": "#36c6ff",
+      "pattern": "neon",
+      "eye": "#101010",
+      "size": 0.8,
+      "status": "ok",
+      "note": "Count to confirm. I saw a few in the photos."
+    },
+    {
+      "id": "neon2",
+      "name": "Neon 2",
+      "kind": "small",
+      "species": "Tetra",
+      "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
+      "body": "#c8d4d8",
+      "fin": "#dfe7ea",
+      "line": "#36c6ff",
+      "pattern": "neon",
+      "eye": "#101010",
+      "size": 0.8,
+      "status": "ok",
+      "note": "Count to confirm. I saw a few in the photos."
+    },
+    {
+      "id": "neon3",
+      "name": "Neon 3",
+      "kind": "small",
+      "species": "Tetra",
+      "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
+      "body": "#c8d4d8",
+      "fin": "#dfe7ea",
+      "line": "#36c6ff",
+      "pattern": "neon",
+      "eye": "#101010",
+      "size": 0.8,
+      "status": "ok",
+      "note": "Count to confirm. I saw a few in the photos."
     }
   ],
   "plants": [
     {
       "id": "crypt-left",
-      "name": "Crypts, left",
+      "name": "Crypt wendtii, left",
       "status": "melting",
-      "note": "Leaves melting after the 60% change. Roots stay in. Root ball placed nearby.",
+      "note": "Some brown leaves after the 60% change. Roots stay in. Root ball placed nearby.",
       "photo": "photos/2026-11-27-crypts.jpg",
       "photoDate": "27 Nov 2026"
     },
     {
       "id": "crypt-mid",
-      "name": "Crypts, middle",
+      "name": "Crypt, narrow leaf",
       "status": "ok",
-      "note": "Holding on. Root ball placed nearby.",
+      "note": "Thin, wavy leaves. Holding on. Root ball placed nearby.",
       "photo": "photos/2026-11-27-crypts.jpg",
       "photoDate": "27 Nov 2026"
     },
     {
       "id": "crypt-rock",
-      "name": "Crypts by the rock",
+      "name": "Crypt wendtii, by the rocks",
       "status": "melting",
       "note": "A few brown leaves. Cut off only mushy ones.",
       "photo": "photos/2026-11-27-crypts.jpg",
@@ -191,7 +265,7 @@
     },
     {
       "id": "crypt-right",
-      "name": "Crypts, right",
+      "name": "Crypt wendtii, right",
       "status": "ok",
       "note": "Holding on. Needs a root ball (5 more to buy).",
       "photo": "photos/2026-11-27-crypts.jpg",
@@ -212,6 +286,10 @@
       "what": "Buy 5 more JBL ProFlora root balls."
     },
     {
+      "when": "This week",
+      "what": "Wipe the algae off the back glass."
+    },
+    {
       "when": "Fri 4 Dec",
       "what": "Water change and 30 ml Leaf Zone."
     }
@@ -230,10 +308,10 @@
   "plantCare": {
     "types": [
       {
-        "name": "Cryptocoryne",
+        "name": "Crypt wendtii",
         "status": "melting",
-        "statusText": "Melting, roots alive",
-        "where": "Four groups along the front, in plain sand.",
+        "statusText": "Some melting, roots alive",
+        "where": "Most of the plants along the front. Wider green-brown leaves. Name is my best guess from photos.",
         "care": [
           {
             "k": "Feeding",
@@ -256,8 +334,32 @@
             "v": "Don't pull it up or move it. Crypts sulk every time their roots are disturbed."
           }
         ]
+      },
+      {
+        "name": "Crypt, narrow leaf",
+        "status": "ok",
+        "statusText": "Holding on",
+        "where": "A few plants with thin, wavy leaves. Possibly Crypt undulata.",
+        "care": [
+          {
+            "k": "Feeding",
+            "v": "Same as the wendtii: root balls in the sand, Leaf Zone in the water."
+          },
+          {
+            "k": "Light",
+            "v": "Low to medium."
+          },
+          {
+            "k": "Growth",
+            "v": "Slow. Can grow taller than the wendtii over time."
+          },
+          {
+            "k": "Melting",
+            "v": "Can also melt after big water changes. Leave the roots in."
+          }
+        ]
       }
     ],
-    "note": "More plants to come. Send me the photos and I'll add each one with its care."
+    "note": "Names are my best guesses from your photos. Not sure? That's fine, the care is almost the same for all Crypts."
   }
 }
