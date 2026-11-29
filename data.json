@@ -2,8 +2,7 @@
   "app": {
     "name": "Fish Tank",
     "tank": "Juwel 240",
-    "litres": 240,
-    "mockupNote": "Fish names are placeholders. Tell me real names any time and I'll update them."
+    "litres": 240
   },
   "water": {
     "lastChange": "2026-11-27T16:00:00+13:00",

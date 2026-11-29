@@ -502,7 +502,7 @@ function render() {
     <section class="sec log"><p class="eyebrow rv">Tank log</p><h2 class="rv">What <em>happened</em></h2>
       <ul class="rows">${D.log.map((n, i) => `<li class="entry rv" style="--d:${i}"><span class="when">${esc(n.date)}</span><span class="what">${esc(n.what)}</span></li>`).join('')}</ul></section>
 
-    <footer class="closing rv"><p>${fmt(D.closing || '')}</p><small>${esc(D.app.mockupNote || '')}</small></footer>
+    <footer class="closing rv"><p>${fmt(D.closing || '')}</p>${D.app.mockupNote ? `<small>${esc(D.app.mockupNote)}</small>` : ''}</footer>
   `;
 
   /* days, hours and minutes since water change, counting up once */
