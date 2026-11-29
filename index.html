@@ -59,7 +59,7 @@ main{max-width:620px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr
 .brand{font:400 2.3rem/.95 var(--f-display);letter-spacing:-.01em;margin-top:8px}
 .since{text-align:right;line-height:1.1}
 .since b{display:block;font:500 1.7rem/1 var(--f-num);font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--ink)}
-.since b small{font:500 .8rem var(--f-num);color:var(--gold);margin-left:3px}
+.since b small{font:500 .8rem var(--f-num);color:var(--gold);margin-left:2px}
 .since > span{font:500 10px/1 var(--f-num);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- tank ---------- */
@@ -462,7 +462,7 @@ function render() {
     <div class="stage">
       <header class="top enter">
         <div><p class="eyebrow">${esc(D.app.tank)} · ${esc(D.app.litres)} L</p><h1 class="brand" style="margin-bottom:0">Fish <em>Tank</em></h1></div>
-        <div class="since"><b><span id="sinceN">0</span><small id="sinceU">h</small></b><span>since fresh water</span></div>
+        <div class="since"><b id="sinceT" aria-live="off">0<small>d</small> 0<small>h</small> 0<small>m</small></b><span>since fresh water</span></div>
       </header>
 
       <div class="tank-wrap">
@@ -505,13 +505,16 @@ function render() {
     <footer class="closing rv"><p>${fmt(D.closing || '')}</p><small>${esc(D.app.mockupNote || '')}</small></footer>
   `;
 
-  /* hours since water change, counting up once */
-  const nEl = $('#sinceN'), uEl = $('#sinceU');
-  const val = () => { const h = Math.max(0, Math.floor((Date.now() - last) / 36e5)); return h < 72 ? [h, 'h'] : [Math.floor(h / 24), 'd']; };
-  const show = () => { const [n, u] = val(); nEl.textContent = n; uEl.textContent = u; };
-  if (RM) show(); else { const [n, u] = val(), t0 = performance.now(); uEl.textContent = u;
-    (function up(t) { const p = clamp((t - t0) / 1500, 0, 1); nEl.textContent = Math.round(n * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(up); })(t0); }
-  setInterval(show, 30000);
+  /* days, hours and minutes since water change, counting up once */
+  const tEl = $('#sinceT');
+  const mins = () => Math.max(0, Math.floor((Date.now() - last) / 6e4));
+  const paint = m => { const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+    tEl.innerHTML = `${d}<small>d</small> ${h}<small>h</small> ${mm}<small>m</small>`;
+    tEl.setAttribute('aria-label', `${d} days, ${h} hours and ${mm} minutes`); };
+  const show = () => paint(mins());
+  if (RM) show(); else { const m = mins(), t0 = performance.now();
+    (function up(t) { const p = clamp((t - t0) / 1500, 0, 1); paint(Math.round(m * (1 - Math.pow(1 - p, 4)))); if (p < 1) requestAnimationFrame(up); })(t0); }
+  setInterval(show, 10000);
   requestAnimationFrame(() => { $('#wbar').style.width = (clamp((Date.now() - last) / every, .02, 1) * 100) + '%'; });
 
   bubbles();
