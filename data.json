@@ -53,7 +53,7 @@
     },
     {
       "id": "red3",
-      "name": "Red 3",
+      "name": "Paprika",
       "kind": "discus",
       "look": "Red-orange",
       "body": "#f2662c",
@@ -83,7 +83,7 @@
     },
     {
       "id": "dark",
-      "name": "Dark one",
+      "name": "Mocha",
       "kind": "discus",
       "look": "Dark red-brown",
       "body": "#5a2a24",
@@ -129,7 +129,7 @@
     },
     {
       "id": "orange",
-      "name": "Orange stripes",
+      "name": "Tiger",
       "kind": "discus",
       "look": "Orange with faint red stripes",
       "body": "#f0843e",
@@ -161,7 +161,7 @@
     },
     {
       "id": "pinky",
-      "name": "Little red",
+      "name": "Poppy",
       "kind": "discus",
       "look": "Pink-red",
       "body": "#e86a52",
@@ -177,7 +177,7 @@
     },
     {
       "id": "little",
-      "name": "Little golden",
+      "name": "Honey",
       "kind": "discus",
       "look": "Golden with red stripes",
       "body": "#f6c06a",
@@ -194,7 +194,7 @@
     },
     {
       "id": "neon1",
-      "name": "Neon 1",
+      "name": "Zip",
       "kind": "small",
       "species": "Tetra",
       "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
@@ -209,7 +209,7 @@
     },
     {
       "id": "neon2",
-      "name": "Neon 2",
+      "name": "Zap",
       "kind": "small",
       "species": "Tetra",
       "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
@@ -224,7 +224,7 @@
     },
     {
       "id": "neon3",
-      "name": "Neon 3",
+      "name": "Zoom",
       "kind": "small",
       "species": "Tetra",
       "look": "Small tetra with a blue stripe and red tail half. Neon or cardinal, to confirm.",
@@ -275,7 +275,7 @@
   "next": [
     {
       "when": "Sat 28 Nov",
-      "what": "Check the dark discus: colour and eating."
+      "what": "Check Mocha (the dark one): colour and eating."
     },
     {
       "when": "Sun 29 Nov",
