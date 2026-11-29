@@ -78,24 +78,23 @@
       "eye": "#8a1c1c",
       "size": 1.02,
       "status": "ok",
-      "note": "Showed dark vertical bars on 29 Nov. Can mean mild stress. Keep an eye on it.",
+      "note": "Had dark stress bars in a 29 Nov photo. Colour back to normal the same day.",
       "since": "About 1–2 years"
     },
     {
       "id": "dark",
       "name": "Mocha",
       "kind": "discus",
-      "look": "Dark red-brown",
+      "look": "Red-brown",
       "body": "#5a2a24",
       "fin": "#7a3226",
       "line": "#2a1210",
       "pattern": "bars",
       "eye": "#c0281e",
       "size": 1.02,
-      "status": "watch",
-      "note": "Likely stress. Check colour and eating. Test ammonia, nitrite and temp if no better.",
-      "since": "About 1–2 years",
-      "sign": "Went dark on 27 Nov"
+      "status": "ok",
+      "note": "Went dark on 27 Nov after stress. Colour back to normal on 29 Nov.",
+      "since": "About 1–2 years"
     },
     {
       "id": "pigeon1",
@@ -274,14 +273,6 @@
   ],
   "next": [
     {
-      "when": "Sat 28 Nov",
-      "what": "Check Mocha (the dark one): colour and eating."
-    },
-    {
-      "when": "Sun 29 Nov",
-      "what": "Still dark? Test ammonia, nitrite and temp."
-    },
-    {
       "when": "This week",
       "what": "Buy 5 more JBL ProFlora root balls."
     },
@@ -295,6 +286,10 @@
     }
   ],
   "log": [
+    {
+      "date": "Sun 29 Nov",
+      "what": "Mocha and Zazu no longer dark. Colour back to normal, no water test needed."
+    },
     {
       "date": "Fri 27 Nov",
       "what": "One discus went dark. 60% water change with 5 ml Stress Coat and 2.5 ml Aqua Essential."
