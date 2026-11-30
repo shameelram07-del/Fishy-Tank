@@ -289,7 +289,7 @@
   "next": [
     {
       "when": "This week",
-      "what": "Shopping: 5 JBL ProFlora root balls, an air stone and a check valve for the air line."
+      "what": "Shopping at Fintastic: air stone, one-way valve, root tabs, discus food. See the list below."
     },
     {
       "when": "This week",
@@ -383,5 +383,138 @@
       }
     ],
     "note": "Names are my best guesses from your photos. Not sure? That's fine, the care is almost the same for all Crypts."
+  },
+  "shopping": {
+    "shop": "Fintastic Studio",
+    "checked": "30 Nov 2026",
+    "items": [
+      {
+        "group": "This week",
+        "item": "One-way valve (air line)",
+        "price": 2.6,
+        "qty": 1,
+        "url": "https://fintasticstudio.com/products/one-way-valve"
+      },
+      {
+        "group": "This week",
+        "item": "Aqua One ceramic air stone, 40 mm",
+        "price": 6.95,
+        "qty": 1,
+        "url": "https://fintasticstudio.com/products/aqua-one-air-stone-ceramic-40mm-ball"
+      },
+      {
+        "group": "This week",
+        "item": "Root tabs (Aqua One or any brand)",
+        "price": null,
+        "note": "Not on the website. Ask in store."
+      },
+      {
+        "group": "Discus food",
+        "item": "Discus Tucker 100g (frozen)",
+        "price": 13.03,
+        "qty": 1,
+        "url": "https://fintasticstudio.com/products/discus-tucker-100g"
+      },
+      {
+        "group": "Discus food",
+        "item": "Frozen blood worm",
+        "price": 7.82,
+        "qty": 1,
+        "url": "https://fintasticstudio.com/products/frozen-blood-worm"
+      },
+      {
+        "group": "Discus food",
+        "item": "Frozen brine shrimp",
+        "price": 7.82,
+        "qty": 1,
+        "url": "https://fintasticstudio.com/products/frozen-brine-shrimp"
+      }
+    ]
+  },
+  "later": {
+    "note": "Only once the filters are clean and the oxygen fix is in. Add one group at a time, a few weeks apart.",
+    "items": [
+      {
+        "id": "l-kuhli",
+        "name": "Kuhli loach",
+        "kind": "loach",
+        "body": "#e8a64a",
+        "fin": "#c8862e",
+        "line": "#3a2216",
+        "eye": "#140a06",
+        "fit": "good",
+        "fitText": "Best pick",
+        "why": "Friends for Noodle. Handles discus heat, very little waste.",
+        "price": 6.09,
+        "qty": 4,
+        "stock": "In stock",
+        "url": "https://fintasticstudio.com/products/kuhli-loach"
+      },
+      {
+        "id": "l-sterbai",
+        "name": "Sterbai cory",
+        "kind": "cory",
+        "body": "#3d3b40",
+        "fin": "#d9d4cc",
+        "line": "#f4f0e6",
+        "accent": "#f29a3a",
+        "eye": "#111",
+        "fit": "good",
+        "fitText": "After oxygen fix",
+        "why": "The one cory that likes discus heat. Keep 5–6.",
+        "price": 20.86,
+        "qty": 6,
+        "stock": "check in store",
+        "url": "https://fintasticstudio.com/products/gold-leopard-sterbai-cory"
+      },
+      {
+        "id": "l-bn",
+        "name": "Bristlenose pleco",
+        "kind": "pleco",
+        "body": "#5b4a38",
+        "fin": "#4a3b2c",
+        "line": "#d9c8a8",
+        "eye": "#0d0b08",
+        "fit": "good",
+        "fitText": "Algae helper",
+        "why": "Cleans glass and wood. Feed algae wafers too. One is enough.",
+        "price": 8.7,
+        "qty": 1,
+        "stock": "check in store",
+        "url": "https://fintasticstudio.com/products/bristlenose-common"
+      },
+      {
+        "id": "l-praecox",
+        "name": "Dwarf neon rainbow",
+        "kind": "rainbow",
+        "body": "#7fb2e6",
+        "fin": "#e2463a",
+        "line": "#fff",
+        "eye": "#111",
+        "fit": "maybe",
+        "fitText": "Only at 28 °C",
+        "why": "Pretty but busy. Keep 6 and the tank at 28 °C, not 30.",
+        "price": 13.03,
+        "qty": 6,
+        "stock": "Sold out",
+        "url": "https://fintasticstudio.com/products/neon-dwarf-rainbow-fish"
+      },
+      {
+        "id": "l-cardinal",
+        "name": "Cardinal tetra",
+        "kind": "small",
+        "pattern": "neon",
+        "body": "#c8d4d8",
+        "fin": "#dfe7ea",
+        "line": "#36c6ff",
+        "eye": "#101010",
+        "fit": "good",
+        "fitText": "Best small fish",
+        "why": "Like neons but happy at discus heat. Keep 10–15.",
+        "price": null,
+        "stock": null,
+        "url": null
+      }
+    ]
   }
 }

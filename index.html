@@ -153,6 +153,24 @@ main{max-width:620px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr
 .plant .pl-sub{margin:6px 0 4px;font-size:13.5px;color:var(--muted)}
 .plant .facts{border-bottom:1px solid var(--line)}
 
+.shop{margin-bottom:22px}
+.shop-g{font:500 10.5px/1 var(--f-num);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.shop-row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:13px 2px;align-items:baseline}
+.shop-row .si{min-width:0;display:flex;flex-direction:column;gap:2px}
+.shop-row .sn{font-size:14.5px}
+.shop-row a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(220,193,145,.4);text-underline-offset:3px}
+.shop-row .snote{font-size:12px;color:var(--muted)}
+.shop-row .sp{font:500 14px var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.shop-row.tot .si{font:500 10.5px/1.4 var(--f-num);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.grand{display:flex;justify-content:space-between;align-items:baseline;padding:16px 2px;border-top:1px solid var(--gold);border-bottom:1px solid var(--line)}
+.grand span{font:400 1.5rem/1 var(--f-display)}
+.grand b{font:500 1.7rem/1 var(--f-num);font-variant-numeric:tabular-nums;color:var(--gold)}
+.later-note{font-size:14px;color:var(--muted);margin:-6px 0 16px;max-width:52ch}
+.fcard.later{flex-basis:200px}
+.fcard .lw{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:6px}
+.fcard .lp{font:500 12px var(--f-num);color:var(--ink);margin-top:8px;font-variant-numeric:tabular-nums}
+.fcard .lk{font:500 12px var(--f-num);color:var(--gold);margin-top:8px;min-height:24px;text-underline-offset:3px}
+
 /* fish reel */
 .reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
   margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding:4px var(--gr) 8px var(--gl)}
@@ -290,8 +308,44 @@ function loachSVG(f, uid) {
       <path d="M15 .8 l2 .9 M15 .4 l2.1 -.3" stroke="${body}" stroke-width=".4"/>
     </g>`;
 }
-const fishSVG = (f, uid) => f.kind === 'loach' ? loachSVG(f, uid) : f.kind === 'small' ? smallSVG(f, uid) : discusSVG(f, uid);
-const portrait = (f, uid, cls = '') => `<svg class="${cls}" viewBox="-44 -30 88 60" aria-hidden="true"><g class="swim"><g transform="translate(${f.kind === 'discus' ? 6 : 3} -2) scale(${f.kind === 'loach' ? 1.8 : f.kind === 'small' ? 1.9 : 1.15})">${fishSVG(f, uid)}</g></g></svg>`;
+function corySVG(f, uid) {
+  const body = hexOk(f.body), fin = hexOk(f.fin), spot = hexOk(f.line);
+  const r = seeded(f.id); let dots = '';
+  for (let i = 0; i < 30; i++) dots += `<circle cx="${(r() * 22 - 12).toFixed(1)}" cy="${(r() * 11 - 6).toFixed(1)}" r="${(r() * .45 + .35).toFixed(2)}" fill="${spot}"/>`;
+  return `<defs><clipPath id="cc${uid}"><path d="M-12 1.5 C -10 -5.5 1 -8.5 9.5 -3.5 C 12.5 -1.5 12.5 3 9.5 4.5 C 2 7.5 -8 6.5 -12 1.5Z"/></clipPath></defs>
+    <path class="tail" d="M-11.5 1.2 L-17.5 -4.5 Q-15.5 1.2 -17.5 6.5 Z" fill="${fin}" opacity=".9"/>
+    <path d="M-2 -6.4 L0 -12.5 L4.6 -6Z" fill="${fin}"/>
+    <path d="M-12 1.5 C -10 -5.5 1 -8.5 9.5 -3.5 C 12.5 -1.5 12.5 3 9.5 4.5 C 2 7.5 -8 6.5 -12 1.5Z" fill="${body}"/>
+    <g clip-path="url(#cc${uid})">${dots}<path d="M-12 4 C -4 7.5 6 7 12 3 L12 8 L-12 8Z" fill="#fff" opacity=".22"/></g>
+    <path class="pec" d="M4 3 q-3.5 3.2 -7 4.2 q4 -.2 7 -2.4z" fill="${hexOk(f.accent || fin)}"/>
+    <circle cx="7.4" cy="-1.6" r="1.35" fill="#111"/><circle cx="7.8" cy="-2" r=".4" fill="#fff" opacity=".8"/>
+    <path d="M11.6 3.2 l2.2 1.6 M11.2 3.8 l1.6 2.2" stroke="${body}" stroke-width=".55" stroke-linecap="round"/>`;
+}
+function plecoSVG(f, uid) {
+  const body = hexOk(f.body), spot = hexOk(f.line), fin = hexOk(f.fin);
+  const r = seeded(f.id); let dots = '';
+  for (let i = 0; i < 26; i++) dots += `<circle cx="${(r() * 24 - 13).toFixed(1)}" cy="${(r() * 9 - 4.5).toFixed(1)}" r="${(r() * .5 + .3).toFixed(2)}" fill="${spot}" opacity=".85"/>`;
+  return `<defs><clipPath id="pc${uid}"><path d="M-15 0 C -10 -3.5 0 -6 9 -5 C 13.5 -4 15 -1 14.5 2 C 13 4.5 6 5 -2 4.5 C -8 4 -13 2.6 -15 0Z"/></clipPath></defs>
+    <path class="tail" d="M-14.5 0 L-21 -5.5 L-20 0 L-21 5.5 Z" fill="${fin}"/>
+    <path d="M-6 -4.8 C -4 -12 4 -12 7 -5.2Z" fill="${fin}" opacity=".9"/>
+    <path d="M-15 0 C -10 -3.5 0 -6 9 -5 C 13.5 -4 15 -1 14.5 2 C 13 4.5 6 5 -2 4.5 C -8 4 -13 2.6 -15 0Z" fill="${body}"/>
+    <g clip-path="url(#pc${uid})">${dots}</g>
+    <path class="pec" d="M6 3.6 q-5 2.6 -9 2.2 q4 -2.4 9 -3z" fill="${fin}" opacity=".85"/>
+    <circle cx="8.6" cy="-2.6" r="1.1" fill="#0d0b08"/>
+    <path d="M12.5 -3.5 l2 -1.6 M13.6 -2.2 l2.3 -.8 M13.2 -4.4 l1 -2" stroke="${spot}" stroke-width=".6" stroke-linecap="round"/>`;
+}
+function rainbowSVG(f, uid) {
+  const body = hexOk(f.body), fin = hexOk(f.fin);
+  return `<defs><linearGradient id="rg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(body, '#ffffff', .45)}"/><stop offset=".55" stop-color="${body}"/><stop offset="1" stop-color="${mix(body, '#ffffff', .25)}"/></linearGradient></defs>
+    <path class="tail" d="M-10 0 L-16.5 -5.5 Q-14.5 0 -16.5 5.5 Z" fill="${fin}" opacity=".85"/>
+    <path d="M-6 -6.2 L-1 -9.5 L2 -6.8Z M-6 6 L-1 9.5 L3 6.6Z" fill="${fin}" opacity=".9"/>
+    <path d="M-10.5 0 C -8 -7.5 4 -9 10 -2 C 11 -.5 11 .8 10 1.8 C 4 8.5 -8 7.5 -10.5 0Z" fill="url(#rg${uid})"/>
+    <path d="M-9 .2 C -3 -1 4 -1 9.5 0" stroke="#fff" stroke-width=".7" opacity=".5" fill="none"/>
+    <circle cx="6.6" cy="-1.4" r="1.4" fill="#fff"/><circle cx="6.8" cy="-1.4" r=".75" fill="#111"/>`;
+}
+const DRAW = { discus: discusSVG, small: smallSVG, loach: loachSVG, cory: corySVG, pleco: plecoSVG, rainbow: rainbowSVG };
+const fishSVG = (f, uid) => (DRAW[f.kind] || discusSVG)(f, uid);
+const portrait = (f, uid, cls = '') => `<svg class="${cls}" viewBox="-44 -30 88 60" aria-hidden="true"><g class="swim"><g transform="translate(${f.kind === 'discus' ? 6 : 3} -2) scale(${f.kind === 'discus' ? 1.15 : f.kind === 'loach' ? 1.8 : f.kind === 'small' ? 1.9 : 1.7})">${fishSVG(f, uid)}</g></g></svg>`;
 
 /* ---------- tank scene ---------- */
 function crypt(x, y, s, leaves, brown) {
@@ -531,6 +585,27 @@ function render() {
 
     <section class="sec"><p class="eyebrow rv">Next up</p><h2 class="rv">What's <em>next</em></h2>
       <ul class="rows">${D.next.map((n, i) => `<li class="entry rv" style="--d:${i}"><span class="when">${esc(n.when)}</span><span class="what">${esc(n.what)}</span></li>`).join('')}</ul></section>
+
+    ${D.shopping ? (() => {
+      const sh = D.shopping, money = n => '$' + n.toFixed(2);
+      const groups = [...new Set(sh.items.map(i => i.group))];
+      const sum = items => items.reduce((a, i) => a + (i.price || 0) * (i.qty || 1), 0);
+      return `<section class="sec"><p class="eyebrow rv">Shopping · ${esc(sh.shop)}</p><h2 class="rv">The <em>list</em></h2>
+      ${groups.map(g => { const its = sh.items.filter(i => i.group === g); return `<div class="shop rv"><p class="shop-g">${esc(g)}</p><ul class="rows">${its.map(i => `<li class="shop-row">
+        <span class="si"><span class="sn">${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.item)}</a>` : esc(i.item)}</span>${i.note ? `<span class="snote">${esc(i.note)}</span>` : ''}</span>
+        <span class="sp">${i.price ? `${(i.qty || 1) > 1 ? `${i.qty} × ` : ''}${money(i.price * (i.qty || 1))}` : '<span class="snote">Ask</span>'}</span></li>`).join('')}
+        <li class="shop-row tot"><span class="si">Subtotal</span><span class="sp">${money(sum(its))}</span></li></ul></div>`; }).join('')}
+      <div class="grand rv"><span>Total${sh.items.some(i => !i.price) ? ', plus root tabs' : ''}</span><b>${money(sum(sh.items))}</b></div>
+      <p class="ask rv">Prices from the shop's website, ${esc(sh.checked)}. Tap an item to open it there.</p></section>`; })() : ''}
+
+    ${D.later ? `<section class="sec"><p class="eyebrow rv">Maybe later</p><h2 class="rv">Future <em>friends</em></h2>
+      <p class="later-note rv">${esc(D.later.note)}</p>
+      <div class="reel rv">${D.later.items.map((f, i) => `<article class="fcard later">
+        <span class="pic">${portrait(f, 'l' + i)}</span><span class="n">${esc(f.name)}</span>
+        <span class="t"><i class="dot ${f.fit === 'good' ? '' : 'watch'}"></i>${esc(f.fitText)}</span>
+        <span class="lw">${esc(f.why)}</span>
+        <span class="lp">${f.price ? `${f.qty ? `${f.qty} × ` : ''}$${f.price.toFixed(2)}` : 'Not at the shop'}${f.stock ? ` · ${esc(f.stock)}` : ''}</span>
+        ${f.url ? `<a class="lk" href="${esc(f.url)}" target="_blank" rel="noopener">See photo at shop</a>` : ''}</article>`).join('')}</div></section>` : ''}
 
     <section class="sec log"><p class="eyebrow rv">Tank log</p><h2 class="rv">What <em>happened</em></h2>
       <ul class="rows">${D.log.map((n, i) => `<li class="entry rv" style="--d:${i}"><span class="when">${esc(n.date)}</span><span class="what">${esc(n.what)}</span></li>`).join('')}</ul></section>
