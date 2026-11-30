@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fish Tank</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#06090d">
@@ -9,6 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap">
 <style>
+/* standalone basics (GitHub Pages); the Claude viewer adds the same */
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+[hidden]{display:none!important}
 /* Layout: the lit tank is the home screen and the menu. Around it, ink-dark quiet: hairlines, champagne type, almost no boxes. */
 :root{
   color-scheme: dark;
@@ -197,6 +206,8 @@ main{max-width:620px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr
   .rv.pre{opacity:1!important;transform:none!important;filter:none!important}
 }
 </style>
+</head>
+<body>
 
 <div class="aura" id="aura" aria-hidden="true"></div>
 <main id="app"></main>
@@ -604,3 +615,5 @@ fetch('data.json', { cache: 'no-store' })
   .catch(() => { $('#app').innerHTML = '<div style="padding:60px 0"><p class="eyebrow">Fish Tank</p><p style="font:400 2.2rem/1.1 var(--f-display);margin:12px 0">Couldn’t load the <em>tank</em>.</p><p style="color:var(--muted)">data.json didn’t load. Refresh the page to try again.</p></div>'; });
 })();
 </script>
+</body>
+</html>
