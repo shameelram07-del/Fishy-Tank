@@ -289,6 +289,10 @@
   "next": [
     {
       "when": "This week",
+      "what": "Add surface movement: point a filter outlet at the surface or add an air stone."
+    },
+    {
+      "when": "This week",
       "what": "Buy 5 more JBL ProFlora root balls."
     },
     {
@@ -319,7 +323,7 @@
     },
     {
       "date": "About Jun 2026",
-      "what": "All the cories and about 5 catfish died within a few days. Cause unknown. The kuhli loach survived."
+      "what": "All the cories and about 5 catfish died within a few days. Most likely low oxygen: the cories were swimming at the surface beforehand. Water tests showed nothing. The kuhli loach survived."
     }
   ],
   "closing": "Calm water, *happy* fish.",
