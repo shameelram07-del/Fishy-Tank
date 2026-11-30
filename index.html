@@ -82,6 +82,8 @@ main{max-width:620px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr
 .hit:focus-visible .halo{stroke:var(--gold);stroke-width:1.6}
 .tail{transform-box:fill-box;transform-origin:100% 50%;animation:wag .7s ease-in-out infinite alternate}
 @keyframes wag{from{transform:scaleX(.72) skewY(-5deg)}to{transform:scaleX(1.04) skewY(5deg)}}
+.wiggle{transform-box:fill-box;transform-origin:50% 50%;animation:wiggle 1.1s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:skewY(-4deg)}to{transform:skewY(4deg)}}
 .pec{transform-box:fill-box;transform-origin:100% 0%;animation:pec .45s ease-in-out infinite alternate}
 @keyframes pec{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
@@ -275,8 +277,21 @@ function smallSVG(f, uid) {
     ${f.pattern === 'neon' ? `<path d="M-7 1 C -4 3.6 2 3.6 5 1.6 L5 3.2 C 1 5 -4 4.6 -7 1Z" fill="#e8323c"/><path d="M-6.5 -.6 C -2 -2.4 3 -2.6 7.6 -1.2" stroke="#36c6ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>` : ''}
     <circle cx="5.6" cy="-1" r="1.3" fill="${hexOk(f.eye)}"/><circle cx="6" cy="-1.4" r=".35" fill="#fff" opacity=".8"/>`;
 }
-const fishSVG = (f, uid) => f.kind === 'small' ? smallSVG(f, uid) : discusSVG(f, uid);
-const portrait = (f, uid, cls = '') => `<svg class="${cls}" viewBox="-44 -30 88 60" aria-hidden="true"><g class="swim"><g transform="translate(${f.kind === 'small' ? 3 : 6} -2) scale(${f.kind === 'small' ? 1.9 : 1.15})">${fishSVG(f, uid)}</g></g></svg>`;
+function loachSVG(f, uid) {
+  const body = hexOk(f.body), band = hexOk(f.line);
+  let bands = '';
+  for (let x = -15; x <= 9; x += 3.4) bands += `<path d="M${x.toFixed(1)} -2.6 q1 2.6 0 5.2" stroke="${band}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  return `<defs><clipPath id="lc${uid}"><path d="M-19 .4 C -14 -2.6 4 -3.2 12 -2 C 15 -1.4 16 .2 15 1.2 C 12 2.8 -4 3 -19 .4Z"/></clipPath></defs>
+    <g class="wiggle">
+      <path d="M-19 .4 L-23 -1.6 L-22.4 .6 L-23 2.6Z" fill="${band}" opacity=".85"/>
+      <path d="M-19 .4 C -14 -2.6 4 -3.2 12 -2 C 15 -1.4 16 .2 15 1.2 C 12 2.8 -4 3 -19 .4Z" fill="${body}"/>
+      <g clip-path="url(#lc${uid})">${bands}</g>
+      <circle cx="12.3" cy="-.7" r=".75" fill="#140a06"/>
+      <path d="M15 .8 l2 .9 M15 .4 l2.1 -.3" stroke="${body}" stroke-width=".4"/>
+    </g>`;
+}
+const fishSVG = (f, uid) => f.kind === 'loach' ? loachSVG(f, uid) : f.kind === 'small' ? smallSVG(f, uid) : discusSVG(f, uid);
+const portrait = (f, uid, cls = '') => `<svg class="${cls}" viewBox="-44 -30 88 60" aria-hidden="true"><g class="swim"><g transform="translate(${f.kind === 'discus' ? 6 : 3} -2) scale(${f.kind === 'loach' ? 1.8 : f.kind === 'small' ? 1.9 : 1.15})">${fishSVG(f, uid)}</g></g></svg>`;
 
 /* ---------- tank scene ---------- */
 function crypt(x, y, s, leaves, brown) {
@@ -376,7 +391,7 @@ const XMIN = 34, XMAX = 338;
 function makeFish() {
   const layer = $('#fishes');
   return D.fish.map((f, i) => {
-    const small = f.kind === 'small';
+    const small = f.kind !== 'discus', loach = f.kind === 'loach';
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'hit'); g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
     g.setAttribute('aria-label', `${f.name}${f.status === 'watch' ? ', on watch' : ''}`);
@@ -386,9 +401,9 @@ function makeFish() {
       <g class="body">${fishSVG(f, 't' + i)}</g>
       ${f.status === 'watch' ? `<g transform="translate(0 ${small ? -13 : -25})"><circle class="ping" r="3.4" fill="none" stroke="#f2a654" stroke-width="1.2"/><circle r="2.6" fill="#f2a654"/></g>` : ''}`;
     layer.appendChild(g);
-    const yMin = small ? SAND - 46 : TOP + 34, yMax = small ? SAND - 14 : SAND - 34;
+    const yMin = loach ? SAND - 9 : small ? SAND - 46 : TOP + 34, yMax = loach ? SAND - 4 : small ? SAND - 14 : SAND - 34;
     const s = { f, g, body: g.querySelector('.body'), small, sc, x: rand(XMIN + 10, XMAX - 10), y: rand(yMin, yMax), vx: 0, vy: 0, tx: 0, ty: 0,
-      face: Math.random() < .5 ? 1 : -1, vis: 1, yMin, yMax, cruise: small ? rand(.7, .95) : rand(.3, .46), wait: rand(0, 1500), rush: 0, phase: rand(0, 6.28) };
+      face: Math.random() < .5 ? 1 : -1, vis: 1, yMin, yMax, loach, cruise: loach ? .32 : small ? rand(.7, .95) : rand(.3, .46), wait: loach ? 2500 : rand(0, 1500), rush: 0, phase: rand(0, 6.28) };
     s.vis = s.face; pick(s);
     return s;
   });
@@ -413,7 +428,7 @@ function swim() {
       const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy) || 1;
       let wx = 0, wy = 0;
       if (s.wait > 0) s.wait -= dt;
-      else if (d < 9) { s.wait = s.rush > 0 ? rand(1200, 2600) : rand(500, s.small ? 1400 : 3400); s.rush = 0; pick(s); }
+      else if (d < 9) { s.wait = s.loach ? rand(4000, 9000) : s.rush > 0 ? rand(1200, 2600) : rand(500, s.small ? 1400 : 3400); s.rush = 0; pick(s); }
       else { const sp = s.cruise * (s.rush > 0 ? 2.1 : 1) * clamp(d / 46, .3, 1); wx = dx / d * sp; wy = dy / d * sp * .75; }
       if (s.rush > 0) s.rush -= dt;
       for (const o of FISH) { if (o === s || o.small !== s.small) continue;
@@ -456,6 +471,7 @@ function callFish(svg, e) {
   c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '1.2'); c.setAttribute('class', 'rip');
   $('#ripples').appendChild(c); setTimeout(() => c.remove(), 1100);
   FISH.forEach(s => {
+    if (s.loach) return;
     s.tx = clamp(p.x + rand(-46, 46), XMIN, XMAX); s.ty = clamp(p.y + rand(-30, 30), s.yMin, s.yMax);
     s.wait = rand(0, 350); s.rush = 2600;
   });
@@ -559,7 +575,7 @@ function open(kind, id, x, y) {
   const sh = $('#sheet'); let eyebrow = '', title = '', body = '', aura = '';
   if (kind === 'fish') {
     const f = D.fish.find(f => f.id === id); if (!f) return;
-    aura = hexOk(f.body); eyebrow = f.kind === 'small' ? (f.species || 'Small fish') : 'Discus'; title = f.name;
+    aura = hexOk(f.body); eyebrow = f.kind === 'discus' ? 'Discus' : (f.species || 'Small fish'); title = f.name;
     body = `<span class="pill ${f.status === 'watch' ? 'watch' : 'ok'}">${f.status === 'watch' ? 'On watch' : 'Doing fine'}</span>
       ${portrait(f, 's', 'portrait')}
       <dl class="facts">${f.sign ? fact('Sign', f.sign) : ''}${fact('Colour', f.look)}${f.since ? fact('With us', f.since) : ''}${f.sizeNote ? fact('Size', f.sizeNote) : ''}${fact('Notes', f.note)}</dl>

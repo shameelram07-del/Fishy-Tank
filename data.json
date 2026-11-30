@@ -234,6 +234,22 @@
       "size": 0.8,
       "status": "ok",
       "note": "Count to confirm. I saw a few in the photos."
+    },
+    {
+      "id": "kuhli",
+      "name": "Noodle",
+      "kind": "loach",
+      "species": "Kuhli loach",
+      "look": "Long and thin, orange-yellow with dark brown bands",
+      "body": "#e8a64a",
+      "fin": "#c8862e",
+      "line": "#3a2216",
+      "pattern": "bands",
+      "eye": "#140a06",
+      "size": 1.0,
+      "status": "ok",
+      "note": "Shy. Hides in the sand and comes out every so often. Survived when the cories and catfish died about 5–6 months ago, so the sand is probably not toxic.",
+      "since": "A while"
     }
   ],
   "plants": [
@@ -300,6 +316,10 @@
     {
       "date": "Fri 27 Nov",
       "what": "3 JBL root balls by the Crypts. 30 ml Leaf Zone. Lights off. Holding off on Melafix and Wunder Tonic."
+    },
+    {
+      "date": "About Jun 2026",
+      "what": "All the cories and about 5 catfish died within a few days. Cause unknown. The kuhli loach survived."
     }
   ],
   "closing": "Calm water, *happy* fish.",
