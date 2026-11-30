@@ -462,11 +462,17 @@ function callFish(svg, e) {
 }
 
 /* ---------- page ---------- */
+function filterState(fl) {
+  if (!fl.lastCleaned) return { known: false, overdue: true };
+  const due = new Date(fl.lastCleaned).getTime() + fl.everyWeeks * 6048e5;
+  return { known: true, due, overdue: Date.now() > due };
+}
 function render() {
   const w = D.water, fl = D.filter;
   const last = new Date(w.lastChange).getTime(), every = w.everyDays * 864e5, next = last + every;
   const day = t => new Date(t).toLocaleDateString('en-NZ', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
   const watch = D.fish.filter(f => f.status === 'watch');
+  const fs = filterState(fl);
   const daysLeft = Math.ceil((next - Date.now()) / 864e5);
 
   $('#app').innerHTML = `
@@ -488,7 +494,7 @@ function render() {
       <div class="rail enter" style="--d:4">
         <div><span class="k">Water change</span><span class="v">${esc(day(next))}</span><div class="bar"><i id="wbar"></i></div><span class="s">${daysLeft <= 0 ? 'Due now' : daysLeft === 1 ? 'Tomorrow' : `In ${daysLeft} days`}</span></div>
         <div><span class="k">Temp</span><span class="v">${esc(w.tempTarget)}</span><span class="s">Discus target</span></div>
-        <button data-kind="filter" data-id="filter"><span class="k">Filter</span><span class="v ${fl.lastCleaned ? '' : 'warn'}">${fl.lastCleaned ? esc(day(new Date(fl.lastCleaned).getTime() + fl.everyWeeks * 6048e5)) : 'Not set'}</span><span class="s">${fl.lastCleaned ? 'Next clean' : 'Tap for details'}</span></button>
+        <button data-kind="filter" data-id="filter"><span class="k">Filters</span><span class="v ${fs.overdue ? 'warn' : ''}">${!fs.known ? 'Not set' : fs.overdue ? 'Overdue' : esc(day(fs.due))}</span><span class="s">${!fs.known ? 'Tap for details' : fs.overdue ? `Due since ${esc(day(fs.due))}` : 'Next clean'}</span></button>
       </div>
     </div>
 
@@ -531,7 +537,7 @@ function render() {
   bubbles();
   FISH = makeFish();
   swim();
-  if (!fl.lastCleaned) $('#filterBadge').innerHTML = `<g transform="translate(380 ${TOP + 12})"><circle class="ping" r="4" fill="none" stroke="#f2a654" stroke-width="1.2"/><circle r="3" fill="#f2a654"/></g>`;
+  if (fs.overdue) $('#filterBadge').innerHTML = `<g transform="translate(380 ${TOP + 12})"><circle class="ping" r="4" fill="none" stroke="#f2a654" stroke-width="1.2"/><circle r="3" fill="#f2a654"/></g>`;
 
   const tank = $('#tank'), lamp = $('#lamp');
   lamp.addEventListener('click', e => { e.stopPropagation();
@@ -567,9 +573,10 @@ function open(kind, id, x, y) {
   } else if (kind === 'filter') {
     const fl = D.filter;
     aura = '#2f8ea8'; eyebrow = 'Filter'; title = fl.name;
-    body = `<span class="pill ${fl.lastCleaned ? 'ok' : 'watch'}">${fl.lastCleaned ? 'On schedule' : 'Date not set'}</span>
-      <dl class="facts">${fl.count ? fact('Setup', fl.setup || `${fl.count} filters`) : ''}${fact('Last clean', fl.lastCleaned ? new Date(fl.lastCleaned).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Not known yet')}${fact('How often', `Every ${fl.everyWeeks} weeks`)}${fact('How', fl.how)}</dl>
-      ${fl.lastCleaned ? '' : `<p class="ask">${esc(fl.note)}</p>`}`;
+    const fs = filterState(fl);
+    body = `<span class="pill ${fs.overdue ? 'watch' : 'ok'}">${!fs.known ? 'Date not set' : fs.overdue ? 'Overdue' : 'On schedule'}</span>
+      <dl class="facts">${fl.count ? fact('Setup', fl.setup || `${fl.count} filters`) : ''}${fact('Last clean', fl.lastCleaned ? (fl.lastCleanedText || new Date(fl.lastCleaned).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' })) : 'Not known yet')}${fact('How often', `Every ${fl.everyWeeks} weeks`)}${fact('How', fl.how)}</dl>
+      ${fl.note ? `<p class="ask">${esc(fl.note)}</p>` : ''}`;
   } else return;
   sh.innerHTML = `<div class="grab"></div>
     <div class="sh-head"><div style="min-width:0"><p class="eyebrow">${esc(eyebrow)}</p><h2 class="sh-title" id="shTitle">${esc(title)}</h2></div><button class="close" id="close" aria-label="Close">${X}</button></div>${body}`;

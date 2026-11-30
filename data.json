@@ -14,10 +14,11 @@
     "name": "Aqua One Aquis 1200 ×2",
     "count": 2,
     "setup": "Two canister filters under the tank",
-    "lastCleaned": null,
+    "lastCleaned": "2026-08-01",
     "everyWeeks": 5,
     "how": "Clean one canister at a time, a couple of weeks apart, so one always keeps its good bacteria. Rinse the sponges and media in old tank water, never tap water. Don't clean a filter on the same day as a big water change.",
-    "note": "I don't know when each one was last cleaned. Tell me in chat."
+    "note": "Overdue. Clean one canister now and the other about two weeks later, so the good bacteria stay. Rinse gently in old tank water, don't replace all the media at once.",
+    "lastCleanedText": "About 4 months ago (around early Aug 2026)"
   },
   "fish": [
     {
@@ -271,6 +272,10 @@
   ],
   "next": [
     {
+      "when": "Tue 1 Dec",
+      "what": "Clean canister filter 1. Rinse sponges in old tank water."
+    },
+    {
       "when": "This week",
       "what": "Buy 5 more JBL ProFlora root balls."
     },
@@ -281,6 +286,10 @@
     {
       "when": "Fri 4 Dec",
       "what": "Water change and 30 ml Leaf Zone."
+    },
+    {
+      "when": "Tue 15 Dec",
+      "what": "Clean canister filter 2."
     }
   ],
   "log": [
