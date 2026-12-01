@@ -240,16 +240,18 @@
       "name": "Noodle",
       "kind": "loach",
       "species": "Kuhli loach",
-      "look": "Long and thin, orange-yellow with dark brown bands",
-      "body": "#e8a64a",
-      "fin": "#c8862e",
-      "line": "#3a2216",
+      "look": "Pale pink with wide dark maroon bands",
+      "body": "#f3c4ae",
+      "fin": "#4a2226",
+      "line": "#5c2a30",
       "pattern": "bands",
       "eye": "#140a06",
       "size": 1.0,
       "status": "ok",
-      "note": "Shy. Hides in the sand and comes out every so often. Survived when the cories and catfish died about 5–6 months ago, so the sand is probably not toxic.",
-      "since": "A while"
+      "note": "Shy. Comes out every so often. Looked healthy and well-fed in the 1 Dec photo. Survived when the cories and catfish died about 5–6 months ago.",
+      "since": "A while",
+      "bandWidth": 2.7,
+      "photo": "photos/2026-12-01-noodle.jpg"
     }
   ],
   "plants": [

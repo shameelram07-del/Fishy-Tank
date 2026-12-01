@@ -298,7 +298,7 @@ function smallSVG(f, uid) {
 function loachSVG(f, uid) {
   const body = hexOk(f.body), band = hexOk(f.line);
   let bands = '';
-  for (let x = -15; x <= 9; x += 3.4) bands += `<path d="M${x.toFixed(1)} -2.6 q1 2.6 0 5.2" stroke="${band}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  for (let x = -15; x <= 9; x += 3.4) bands += `<path d="M${x.toFixed(1)} -2.6 q1 2.6 0 5.2" stroke="${band}" stroke-width="${f.bandWidth || 1.9}" fill="none" stroke-linecap="butt"/>`;
   return `<defs><clipPath id="lc${uid}"><path d="M-19 .4 C -14 -2.6 4 -3.2 12 -2 C 15 -1.4 16 .2 15 1.2 C 12 2.8 -4 3 -19 .4Z"/></clipPath></defs>
     <g class="wiggle">
       <path d="M-19 .4 L-23 -1.6 L-22.4 .6 L-23 2.6Z" fill="${band}" opacity=".85"/>
@@ -653,6 +653,7 @@ function open(kind, id, x, y) {
     aura = hexOk(f.body); eyebrow = f.kind === 'discus' ? 'Discus' : (f.species || 'Small fish'); title = f.name;
     body = `<span class="pill ${f.status === 'watch' ? 'watch' : 'ok'}">${f.status === 'watch' ? 'On watch' : 'Doing fine'}</span>
       ${portrait(f, 's', 'portrait')}
+      ${f.photo ? `<img src="${esc(f.photo)}" alt="Photo of ${esc(f.name)}" loading="lazy">` : ''}
       <dl class="facts">${f.sign ? fact('Sign', f.sign) : ''}${fact('Colour', f.look)}${f.since ? fact('With us', f.since) : ''}${f.sizeNote ? fact('Size', f.sizeNote) : ''}${fact('Notes', f.note)}</dl>
       <p class="ask">Wrong name or colour? Tell me in chat and I'll fix this fish.</p>`;
   } else if (kind === 'plant') {
