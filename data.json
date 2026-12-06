@@ -312,6 +312,10 @@
   ],
   "log": [
     {
+      "date": "Sun 6 Dec",
+      "what": "Bought frozen bloodworm, frozen brine shrimp and JBL Novo discus food."
+    },
+    {
       "date": "Sun 29 Nov",
       "what": "Mocha and Zazu no longer dark. Colour back to normal, no water test needed. Honey was only picking at the sand, not sick."
     },
@@ -415,21 +419,8 @@
         "item": "Discus Tucker 100g (frozen)",
         "price": 13.03,
         "qty": 1,
-        "url": "https://fintasticstudio.com/products/discus-tucker-100g"
-      },
-      {
-        "group": "Discus food",
-        "item": "Frozen blood worm",
-        "price": 7.82,
-        "qty": 1,
-        "url": "https://fintasticstudio.com/products/frozen-blood-worm"
-      },
-      {
-        "group": "Discus food",
-        "item": "Frozen brine shrimp",
-        "price": 7.82,
-        "qty": 1,
-        "url": "https://fintasticstudio.com/products/frozen-brine-shrimp"
+        "url": "https://fintasticstudio.com/products/discus-tucker-100g",
+        "note": "Optional extra. You already have bloodworm, brine shrimp and Novo discus food."
       }
     ]
   },
@@ -518,5 +509,26 @@
         "url": null
       }
     ]
+  },
+  "feeding": {
+    "items": [
+      {
+        "when": "Every day",
+        "what": "JBL Novo discus food. 2–3 small meals, only what they finish in 2–3 minutes."
+      },
+      {
+        "when": "2–3× a week",
+        "what": "Frozen bloodworm, in place of one meal. Thaw a cube in a cup of tank water first."
+      },
+      {
+        "when": "2–3× a week",
+        "what": "Frozen brine shrimp, in place of one meal. Thaw it the same way."
+      },
+      {
+        "when": "Neons, Noodle",
+        "what": "Some food drifts down for them. Drop a few granules near the sand for Noodle at lights-out."
+      }
+    ],
+    "note": "Siphon out any leftovers, especially frozen food, so it doesn't foul the water. Spread food around so Honey, Poppy and Snowflake get some."
   }
 }
