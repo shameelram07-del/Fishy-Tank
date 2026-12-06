@@ -17,7 +17,7 @@
     "lastCleaned": "2026-08-01",
     "everyWeeks": 5,
     "how": "Clean one canister at a time, two water changes apart. On water-change day, take the old water out first, then rinse that filter's sponges in a bucket of it. Squeeze gently, don't scrub, and don't replace all the media at once. Keep that day's water change to about 30%.",
-    "note": "Overdue. Filter 1 on Fri 4 Dec, filter 2 on Fri 18 Dec, each with that day's water change.",
+    "note": "Overdue. Filter 1 on Mon 7 Dec, filter 2 on Mon 21 Dec, each with that day's water change.",
     "lastCleanedText": "About 4 months ago (around early Aug 2026)"
   },
   "fish": [
@@ -290,23 +290,27 @@
   ],
   "next": [
     {
+      "when": "Tomorrow, Mon 7 Dec",
+      "what": "Water change (about 30%), clean canister filter 1 in the old water, 30 ml Leaf Zone."
+    },
+    {
+      "when": "Mon 7 Dec",
+      "what": "Check temp is about 28 °C."
+    },
+    {
       "when": "This week",
-      "what": "Shopping at Fintastic: air stone, one-way valve, root tabs, discus food. See the list below."
+      "what": "Shopping at Fintastic: air stone, one-way valve, root tabs. See the list below. Fit the air stone as soon as you have it."
     },
     {
       "when": "This week",
       "what": "Wipe the algae off the back glass."
     },
     {
-      "when": "Fri 4 Dec",
-      "what": "Water change (about 30%), clean canister filter 1 in the old water, 30 ml Leaf Zone."
+      "when": "Mon 14 Dec",
+      "what": "Weekly water change. Leave the filters."
     },
     {
-      "when": "Fri 4 Dec",
-      "what": "Fit the air stone to the pump and hose. Check temp is about 28 °C."
-    },
-    {
-      "when": "Fri 18 Dec",
+      "when": "Mon 21 Dec",
       "what": "Water change and clean canister filter 2 in the old water."
     }
   ],
