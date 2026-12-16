@@ -17,7 +17,7 @@
     "lastCleaned": "2026-08-01",
     "everyWeeks": 5,
     "how": "Clean one canister at a time, two water changes apart. On water-change day, take the old water out first, then rinse that filter's sponges in a bucket of it. Squeeze gently, don't scrub, and don't replace all the media at once. Keep that day's water change to about 30%.",
-    "note": "Overdue. Filter 1 on Mon 7 Dec, filter 2 on Mon 21 Dec, each with that day's water change.",
+    "note": "Overdue. Filter 1 today, Wed 16 Dec. Filter 2 on Sat 2 Jan. Each with that day's water change.",
     "lastCleanedText": "About 4 months ago (around early Aug 2026)"
   },
   "fish": [
@@ -290,12 +290,12 @@
   ],
   "next": [
     {
-      "when": "Tomorrow, Mon 7 Dec",
-      "what": "Water change (about 30%), clean canister filter 1 in the old water, 30 ml Leaf Zone."
+      "when": "Today, Wed 16 Dec",
+      "what": "Water change (about 30%), clean canister filter 1 in the old water, 30 ml Leaf Zone. Check temp is about 28 °C."
     },
     {
-      "when": "Mon 7 Dec",
-      "what": "Check temp is about 28 °C."
+      "when": "Sat 19 Dec",
+      "what": "Catch-up water change (about 30%). Leave the filters."
     },
     {
       "when": "This week",
@@ -306,11 +306,11 @@
       "what": "Wipe the algae off the back glass."
     },
     {
-      "when": "Mon 14 Dec",
+      "when": "Sat 26 Dec",
       "what": "Weekly water change. Leave the filters."
     },
     {
-      "when": "Mon 21 Dec",
+      "when": "Sat 2 Jan",
       "what": "Water change and clean canister filter 2 in the old water."
     }
   ],
