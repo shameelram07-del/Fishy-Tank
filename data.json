@@ -143,22 +143,6 @@
       "sizeNote": "A bit smaller than the big ones."
     },
     {
-      "id": "pale",
-      "name": "Snowflake",
-      "kind": "discus",
-      "look": "Pale pink and white",
-      "body": "#f6dccd",
-      "fin": "#f2b8a6",
-      "line": "#e88a7c",
-      "pattern": "stripes",
-      "eye": "#cf241c",
-      "size": 0.74,
-      "status": "ok",
-      "note": "Looking good.",
-      "since": "About 1–2 years",
-      "sizeNote": "Smaller than the others for its age, probably stunted. Make sure it gets food at feeding time."
-    },
-    {
       "id": "pinky",
       "name": "Poppy",
       "kind": "discus",
@@ -311,6 +295,10 @@
     }
   ],
   "log": [
+    {
+      "date": "Fri 25 Dec",
+      "what": "Lost Snowflake and one of the small brown discus. Rest in peace."
+    },
     {
       "date": "Fri 25 Dec",
       "what": "Water change, about 50%. Cleaned canister filter 1 in the old tank water. First clean since about Aug."
@@ -537,6 +525,6 @@
         "what": "The M granules are big for neons, so crush a pinch between your fingers for them. Noodle loves the sinking ones: drop a few near the sand at lights-out."
       }
     ],
-    "note": "Siphon out any leftovers, especially frozen food, so it doesn't foul the water. Spread food around so Honey, Poppy and Snowflake get some."
+    "note": "Siphon out any leftovers, especially frozen food, so it doesn't foul the water. Spread food around so Honey and Poppy get some."
   }
 }
